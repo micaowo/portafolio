@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bocetos de Variados</title>
+<meta name="claude:search" content="Página de bocetos para la sección Variados de un portafolio de diseño gráfico: la misma esfera 3D de piezas que gira y se arrastra, con tres títulos distintos (pequeño al centro, cursiva y en la esquina) para comparar. Un clic amplía cada pieza.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Norican&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:48px clamp(14px,3vw,48px) 80px;background:#0d0c12;color:#fff;font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+  section{max-width:1400px;margin:0 auto 72px}
+  h2{font:600 clamp(20px,2vw,28px)/1.2 Montserrat,system-ui,sans-serif;margin:0 0 6px}
+  section>p{margin:0 0 20px;color:#c9c5d3}
+  /* ===== VARIADOS: esfera de piezas alrededor del título ===== */
+  .vari{container-type:inline-size;position:relative;overflow:hidden;border-radius:30px;background:#fdfdfd;color:#111014;height:min(60vw,860px);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;transition:background-color .45s}
+  .vari.gira{cursor:grabbing}
+  .va-t{position:absolute;z-index:50;left:50%;top:50%;translate:-50% -50%;pointer-events:none;transition:opacity .35s,filter .35s}
+  .va-t h3{font:600 3.1cqw/1.1 Montserrat,system-ui,sans-serif;text-transform:none;letter-spacing:-.025em;margin:0;text-align:center;white-space:nowrap}
+  .va-e{position:absolute;inset:0;transition:filter .45s,opacity .45s}
+  .va-c{position:absolute;left:50%;top:50%;width:16.4cqw;height:16.4cqw;margin:-8.2cqw 0 0 -8.2cqw;padding:0;border:0;background:none;cursor:inherit;border-radius:1.5cqw;will-change:transform,opacity}
+  .va-c img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(17,16,20,.07)}
+  .va-c:focus-visible{outline:3px solid #111014;outline-offset:3px}
+  .vari.zoom{background:#f3f1ef;cursor:pointer}
+  .vari.zoom .va-e{filter:blur(20px);opacity:.42;pointer-events:none}.vari.zoom .va-t{opacity:0;filter:blur(10px)}
+  .va-z{position:absolute;inset:0;z-index:200}.va-z[hidden]{display:none}
+  .va-z img{position:absolute;border-radius:16px;object-fit:cover;transform-origin:0 0}
+  .va-z p{position:absolute;margin:0;font:600 16px/1.3 Montserrat,system-ui,sans-serif;color:#111014;opacity:0;transition:opacity .15s}
+  .vari.zoom .va-z p{opacity:1;transition:opacity .3s .42s}
+  /* se cierra con un clic en cualquier parte; el botón solo se ve al usar el teclado */
+  .va-x{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;border-radius:50%;background:#111014;color:#fff;font-size:17px;opacity:0;cursor:pointer}.va-x:focus-visible{opacity:1;outline:3px solid #6d23a3;outline-offset:3px}
+  @media(max-width:700px){.vari{border-radius:20px;height:128vw}.va-t h3{font-size:7cqw}.va-c{width:31cqw;height:31cqw;margin:-15.5cqw 0 0 -15.5cqw;border-radius:3cqw}.va-z p{font-size:14px}}
+  /* ===== TÍTULOS DE CADA BOCETO ===== */
+  .dos .va-t h3{font:400 6.4cqw/1.1 Norican,cursive;letter-spacing:0}
+  .tres .va-t{left:3.2cqw;top:3cqw;translate:none;z-index:150}
+  .tres .va-t h3{font:400 3.6cqw/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  @media(max-width:700px){.dos .va-t h3{font-size:13cqw}.tres.vari{height:140vw}.tres .va-e{top:12cqw}.tres .va-t{left:5cqw;top:4.5cqw}.tres .va-t h3{font-size:8cqw}}
+</style>
+</head>
+<body>
+<section><h2>Boceto 1: pequeño al centro</h2><p>Montserrat, la misma letra de tus descripciones. Discreto, en medio de las piezas.</p><div class="vari uno"><div class="va-t"><h3>Variados</h3></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
+</section>
+<section><h2>Boceto 2: cursiva</h2><p>Norican, la cursiva que ya usas en los títulos de sección.</p><div class="vari dos"><div class="va-t"><h3>Variados</h3></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
+</section>
+<section><h2>Boceto 3: en la esquina</h2><p>Anton, la letra de tus marcas, en pequeño. El centro queda libre para las piezas.</p><div class="vari tres"><div class="va-t"><h3>Variados</h3></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
+</section>
+<script>
+/* Variados: esfera libre. Se empuja en cualquier dirección, sigue rodando y frena suave; un clic amplía la pieza */
+document.querySelectorAll('.vari').forEach(st=>{const es=st.querySelector('.va-e'),z=st.querySelector('.va-z'),zi=z.querySelector('img'),zp=z.querySelector('p'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* cada pieza tiene su copia en el lado opuesto: nunca se ven las dos nítidas a la vez */
+const PT=[[-0.149,0.655,-0.741],[0.159,0.986,0.060],[0.856,-0.487,0.177],[-0.878,-0.432,-0.205],[0.331,0.229,0.915],[0.683,0.270,-0.679],[0.454,-0.620,-0.640]],C=[];
+[...es.children].forEach((e,i)=>{const d=e.cloneNode(true);d.tabIndex=-1;d.setAttribute('aria-hidden','true');es.append(d);C.push({e,p:[...PT[i]]},{e:d,p:PT[i].map(v=>-v)})});
+C.forEach(c=>c.im=c.e.querySelector('img'));
+const DERIVA=quieto?0:.07,FRENO=.95;/* giro en reposo (rad/s) y segundos que tarda en frenar */
+let W=0,H=0,vx=0,vy=0,sg=1,vis=false,raf=0,ant=0,t0=0,arr=null,mov=0,abierta=null;
+/* gira todos los puntos: a = horizontal, b = vertical, siempre respecto a la pantalla */
+const rota=(a,b)=>{const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);C.forEach(c=>{let[x,y,k]=c.p;[x,k]=[x*ca+k*sa,k*ca-x*sa];[y,k]=[y*cb+k*sb,k*cb-y*sb];const n=Math.hypot(x,y,k);c.p=[x/n,y/n,k/n]})};
+const RX=()=>W*(W<620?.32:.36),RY=()=>es.clientHeight*(W<620?.355:.335);
+const pinta=ab=>{const rx=RX(),ry=RY(),bl=Math.max(3.5,W*.0045);C.forEach((c,i)=>{const[x,y,k]=c.p,s=1-Math.pow(1-Math.max(0,Math.min(1,ab*1.5-i*.035)),3);
+  c.e.style.transform='translate3d('+(x*rx*s).toFixed(1)+'px,'+(y*ry*s).toFixed(1)+'px,0)';
+  c.e.style.opacity=(s*(k>.22?1:.2+.8*Math.pow((k+1)/1.22,1.5))).toFixed(3);
+  const n=k>0?51+Math.round(k*48):Math.round((k+1)*48)+1;if(c.n!==n)c.e.style.zIndex=c.n=n;
+  const b=k>.05?0:Math.round((.05-k)/1.05*8);if(c.b!==b){c.b=b;c.im.style.filter=b?'blur('+(b/8*bl).toFixed(1)+'px)':'';c.e.style.pointerEvents=k<-.35?'none':''}})};
+const cuadro=t=>{raf=0;const d=Math.min(.05,(t-ant)/1000||0);ant=t;t0=t0||t;
+  if(!abierta){if(!arr){const f=Math.exp(-d/FRENO);vx=sg*DERIVA+(vx-sg*DERIVA)*f;vy*=f;rota(vx*d,vy*d)}pinta(quieto?1:Math.min(1,(t-t0)/900))}
+  if(vis)raf=requestAnimationFrame(cuadro)};
+const anda=()=>{if(!raf&&vis){ant=performance.now();raf=requestAnimationFrame(cuadro)}};
+const ioV=new IntersectionObserver(e=>{vis=e[0].isIntersecting;anda()},{threshold:.15});ioV.observe(st);
+/* arrastrar: la pieza de adelante acompaña al cursor; al soltar conserva la velocidad */
+st.addEventListener('pointerdown',e=>{if(abierta||e.button)return;arr={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId};mov=0;vx=vy=0});
+addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;const dx=e.clientX-arr.x,dy=e.clientY-arr.y,dt=Math.max(4,e.timeStamp-arr.t)/1000;mov+=Math.abs(dx)+Math.abs(dy);if(mov>6)st.classList.add('gira');
+  const a=dx/RX()*1.3,b=dy/RY()*1.15,m=Math.min(1,dt/.045),q=v=>Math.max(-7,Math.min(7,v));rota(a,b);vx+=(q(a/dt)-vx)*m;vy+=(q(b/dt)-vy)*m;if(Math.abs(vx)>.2)sg=Math.sign(vx);arr.x=e.clientX;arr.y=e.clientY;arr.t=e.timeStamp});
+const suelta=e=>{if(!arr||e.pointerId!==arr.id)return;if(e.timeStamp-arr.t>110)vx=vy=0;arr=null;st.classList.remove('gira')};
+addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
+/* ampliar: crece con un rebote corto desde su lugar y vuelve a él */
+const destino=()=>{const w=Math.min(W*.9,H*.82);return{w,x:(W-w)/2,y:(H-w)/2+10}};
+const coloca=()=>{const d=destino();zi.style.cssText='left:'+d.x+'px;top:'+d.y+'px;width:'+d.w+'px;height:'+d.w+'px';zp.style.left=d.x+'px';zp.style.top=d.y-28+'px'};
+const vuelo=()=>{const a=st.getBoundingClientRect(),b=abierta.e.getBoundingClientRect(),f=W/a.width,d=destino();return'translate('+((b.left-a.left)*f-d.x)+'px,'+((b.top-a.top)*f-d.y)+'px) scale('+b.width*f/d.w+')'};
+const abre=c=>{abierta=c;vx=vy=0;zi.src=c.im.src;zi.alt=zp.textContent=c.im.alt;const hd=new Image();hd.src=c.e.dataset.hd;hd.decode().then(()=>{if(abierta===c)zi.src=hd.src}).catch(()=>{});
+  z.hidden=false;coloca();zi.getAnimations().forEach(a=>a.cancel());zi.animate([{transform:vuelo()},{transform:'none'}],{duration:quieto?0:560,easing:'cubic-bezier(.3,1.22,.45,1)',fill:'both'});c.e.style.visibility='hidden';st.classList.add('zoom');z.querySelector('.va-x').focus({preventScroll:true})};
+const cierra=()=>{const c=abierta;if(!c||c.sale)return;c.sale=true;st.classList.remove('zoom');const a=zi.animate([{transform:'none'},{transform:vuelo()}],{duration:quieto?0:460,easing:'cubic-bezier(.3,1.02,.45,1)',fill:'both'});
+  a.onfinish=()=>{z.hidden=true;c.e.style.visibility='';c.sale=false;abierta=null;if(c.e.tabIndex>=0)c.e.focus({preventScroll:true})}};
+C.forEach(c=>c.e.addEventListener('click',e=>{if((e.detail&&mov>6)||abierta)return;abre(c)}));
+z.addEventListener('click',cierra);addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
+const roV=new ResizeObserver(()=>{W=st.clientWidth;H=st.clientHeight;pinta(t0?1:0);if(abierta)coloca()});roV.observe(st);
+rota(1.1,-1.2)});
+</script>
+</body>
+</html>
