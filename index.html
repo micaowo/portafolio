@@ -16,6 +16,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  html.lenis{scroll-behavior:auto;height:auto}
+  html.lenis-stopped{overflow:clip}
   body{background:var(--bg);position:relative;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
 
@@ -36,14 +38,14 @@
 
   /* ===== HERO ===== */
   .hero-wrap{padding:36px 0 20px}
-  .hero{position:relative;min-height:clamp(440px,80vh,740px);border:1.5px solid #8a2be2;border-radius:30px;display:grid;place-items:center;
-    box-shadow:0 0 0 1px rgba(138,43,226,.15),0 0 38px rgba(138,43,226,.28),inset 0 0 46px rgba(138,43,226,.14);
-    background:rgba(0,0,0,.18);opacity:0;transform:translateY(18px);animation:heroIn 1.1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero{position:relative;min-height:clamp(440px,80vh,740px);--m:1;border:1.5px solid rgb(138 43 226/var(--m));border-radius:30px;display:grid;place-items:center;
+    box-shadow:0 0 0 1px rgb(138 43 226/calc(.15*var(--m))),0 0 38px rgb(138 43 226/calc(.28*var(--m))),inset 0 0 46px rgb(138 43 226/calc(.14*var(--m)));
+    background:rgb(0 0 0/calc(.18*var(--m)));opacity:0;transform:translateY(18px);animation:heroIn 1.1s .15s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes heroIn{to{opacity:1;transform:none}}
   .hero-title{position:relative;text-align:center;font-family:'Montserrat',sans-serif;font-weight:800;color:#fff;
     font-size:clamp(3.3rem,13.2vw,11rem);line-height:.9;letter-spacing:.01em;text-transform:uppercase;padding:0 3%}
   .hero-title span{display:block;position:relative;z-index:1}
-  .hero-title::before{content:"";position:absolute;z-index:0;left:2%;right:0;top:36%;height:38%;border-radius:.16em;
+  .band{position:absolute;z-index:0;left:2%;right:0;top:36%;height:38%;border-radius:.16em;
     background:linear-gradient(90deg,#3c1170,#4b1888);box-shadow:0 0 40px rgba(110,30,190,.35)}
   .pill{position:absolute;left:50%;bottom:-2.4em;transform:translateX(-50%);z-index:2;white-space:nowrap;
     font:italic 400 clamp(.75rem,1.6vw,1.05rem)/1 'Montserrat',sans-serif;letter-spacing:.02em;color:#ddd;text-transform:none;
@@ -56,10 +58,11 @@
   @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(8deg)}}
   .hero-cta{text-align:center;padding:26px 0 0}
   .hero-cta .btn{margin-top:0}
-  /* El hero se queda fijo y "Social Media" sube y lo va tapando */
+  /* Salida tipo telón: el hero queda fijo, PORTA y FOLIO se abren y Social Media ocupa su lugar */
+  main{overflow-x:clip}
   .hero-wrap{position:sticky;top:64px;z-index:0}
   main>section{position:relative;z-index:1}
-  #social{border-top:1px solid rgba(178,92,255,.4)}
+  #social{scroll-margin-top:16px}
   .hero-title{transform-origin:50% 50%}
   .client .igshow+.strip{margin-top:clamp(20px,2.6vw,36px)}
   @media(max-width:760px){.hero{border-radius:22px}.pill{bottom:-2.1em}}
@@ -504,7 +507,7 @@
   .vari{container-type:inline-size;position:relative;overflow:hidden;border-radius:30px;background:#fdfdfd;color:#111014;height:min(60vw,860px);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;transition:background-color .45s}
   .vari.gira{cursor:grabbing}
   .va-t{position:absolute;z-index:50;left:50%;top:50%;translate:-50% -50%;pointer-events:none;transition:opacity .35s,filter .35s}
-  .va-t h3{font:700 5cqw/1.1 Montserrat,system-ui,sans-serif;text-transform:none;letter-spacing:-.03em;margin:0;text-align:center;white-space:nowrap}
+  .va-t h3{font:700 5cqw/1.1 Montserrat,system-ui,sans-serif;text-transform:none;letter-spacing:-.03em;margin:0;text-align:center;white-space:nowrap;color:#8a1fc4}
   .va-e{position:absolute;inset:0;transition:filter .45s,opacity .45s}
   .va-c{position:absolute;left:50%;top:50%;width:16.4cqw;height:16.4cqw;margin:-8.2cqw 0 0 -8.2cqw;padding:0;border:0;background:none;cursor:inherit;border-radius:1.5cqw;will-change:transform,opacity}
   .va-c img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(17,16,20,.07)}
@@ -544,7 +547,7 @@
       <h1 class="hero-title">
         <svg class="star s1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg>
         <svg class="star out s2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg>
-        <span>Porta</span><span>folio</span>
+        <i class="band" aria-hidden="true"></i><span class="w1">Porta</span><span class="w2">folio</span>
         <svg class="star s3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg>
         <div class="pill">Andrea Estrada - 2027</div>
       </h1>
@@ -1016,24 +1019,48 @@ items.forEach(it=>{
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);update();
 })();
 </script>
+<script src="assets/lenis.min.js"></script>
 <script>
-/* Hero estilo Jorge: el título se encoge, se desenfoca y desaparece tras la línea de "Social Media" */
+/* Scroll suave en toda la página (Lenis). En celular se mantiene el scroll propio del teléfono */
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  window.lenis=new Lenis({autoRaf:true,lerp:.09,anchors:true});
+  document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(0)});
+  /* con una imagen ampliada, la página de atrás no se mueve */
+  const visor=document.querySelector('.lb');
+  if(visor)new MutationObserver(()=>visor.classList.contains('on')?lenis.stop():lenis.start()).observe(visor,{attributes:true,attributeFilter:['class']});
+}
+</script>
+<script>
+/* Portada tipo telón, ligada al scroll: k va de 0 (arriba) a 1 (Social Media ya en su sitio). Después, scroll normal */
 (function(){
-  const hw=document.querySelector('.hero-wrap'),t=document.querySelector('.hero-title'),so=document.getElementById('social');
-  if(!hw||!t||!so)return;
-  let start=1;
-  function size(){hw.style.top=Math.min(64,innerHeight-hw.offsetHeight)+'px';start=so.offsetTop;update()}
-  function update(){
-    const r=hw.getBoundingClientRect(),line=so.getBoundingClientRect().top,cut=r.bottom-line;
-    const k=Math.max(0,Math.min(1,scrollY/start));
-    hw.style.visibility=line<=0?'hidden':'';
-    hw.style.clipPath=cut>0?'inset(-80px -80px '+cut.toFixed(1)+'px -80px)':'';
-    t.style.transform=k?'scale('+(1-.4*k).toFixed(4)+')':'';
-    t.style.filter=k>.02?'blur('+(k*14).toFixed(2)+'px)':'';
+  const $=q=>document.querySelector(q),hw=$('.hero-wrap'),he=$('.hero'),t=$('.hero-title'),band=$('.band'),w1=$('.w1'),w2=$('.w2'),cta=$('.hero-cta'),pill=$('.pill'),so=$('#social');
+  if(!hw||!so)return;
+  const stars=[...t.querySelectorAll('.star')],sube=[...so.querySelectorAll('.wrap>*')].slice(0,3),todo=[hw,band,w1,w2,cta,pill,...stars,...sube];
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,sv=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+  let M={fin:1},q=0;
+  function mide(){
+    todo.forEach(e=>['opacity','transform','translate','rotate','visibility'].forEach(p=>e.style[p]=''));he.style.removeProperty('--m');
+    const top=Math.min(64,innerHeight-hw.offsetHeight);hw.style.top=top+'px';
+    const W=document.documentElement.clientWidth,b=band.getBoundingClientRect(),a=t.getBoundingClientRect();
+    M={fin:so.offsetTop-16,bx:W/2-(b.left+b.width/2),sx:W*1.08/b.width,sy:3/band.offsetHeight,fuera:W/2+a.width/2+20,sube:innerHeight*.2};pinta();
   }
-  let q=false;const req=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;update()})};
-  addEventListener('scroll',req,{passive:true});addEventListener('resize',size);addEventListener('load',size);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);size();
+  function pinta(){
+    q=0;const k=Math.max(0,Math.min(1,scrollY/M.fin));hw.style.visibility=k>=1?'hidden':'';
+    if(quieto){hw.style.opacity=1-sv(.1,.7,k);return}
+    he.style.setProperty('--m',(1-sv(.03,.4,k)).toFixed(3));cta.style.opacity=pill.style.opacity=1-sv(0,.18,k);
+    /* las palabras y las estrellas se abren hacia los lados */
+    const e=Math.pow(sv(0,1,Math.min(1,k/.62)*.62)/sv(0,1,.62),1.5)*M.fuera;
+    w1.style.transform='translateX('+(-e).toFixed(1)+'px)';w2.style.transform='translateX('+e.toFixed(1)+'px)';
+    const o=(1-sv(.44,.57,k)).toFixed(3);[w1,w2,...stars].forEach(x=>x.style.opacity=o);
+    stars.forEach((s,i)=>{const d=i==2?1:-1;s.style.translate=(d*e*1.15).toFixed(1)+'px 0';s.style.rotate=(d*e/M.fuera*200).toFixed(1)+'deg'});
+    /* la franja se estira, se afina y desaparece: no queda ninguna línea */
+    const b=sv(.08,.62,k);band.style.transform='translateX('+(M.bx*b).toFixed(1)+'px) scale('+(1+(M.sx-1)*b).toFixed(4)+','+(1+(M.sy-1)*b).toFixed(4)+')';band.style.opacity=(1-sv(.42,.62,k)).toFixed(3);
+    /* Social Media se adelanta para llenar el espacio y llega a su sitio con la misma velocidad del scroll */
+    const g=k*k*k*(1-k)*(1-k)/.03456;sube.forEach(x=>x.style.translate=k>0&&k<1?'0 '+(-M.sube*g).toFixed(1)+'px':'');
+  }
+  const pide=()=>{if(!q)q=requestAnimationFrame(pinta)};
+  addEventListener('scroll',pide,{passive:true});addEventListener('resize',mide);addEventListener('load',mide);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mide);mide();
 })();
 </script>
 <script>
