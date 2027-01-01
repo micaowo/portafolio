@@ -501,24 +501,24 @@
   .sec-head h2 em,.sec-head h2 b{font:800 1em/1 'Inter Tight',Montserrat,sans-serif;letter-spacing:-.03em}
   .sec-head .num{font-family:Anton,Impact,sans-serif;font-size:clamp(2.6rem,6.4vw,5rem);line-height:1.1;color:#6d23a3}
   /* ===== VARIADOS: esfera de piezas alrededor del título ===== */
-  .vari{container-type:inline-size;position:relative;overflow:hidden;border-radius:30px;background:#f7f6f9;color:#16131c;height:min(62vw,880px);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab}
+  .vari{container-type:inline-size;position:relative;overflow:hidden;border-radius:30px;background:#fdfdfd;color:#111014;height:min(60vw,860px);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;transition:background-color .45s}
   .vari.gira{cursor:grabbing}
-  .va-t{position:absolute;z-index:100;left:50%;top:50%;translate:-50% -50%;width:33cqw;pointer-events:none;transition:opacity .4s,filter .4s}
-  .va-t h3{font:400 11.4cqw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;margin:0 0 1cqw;text-align:center;white-space:nowrap;margin-inline:-10cqw}
+  .va-t{position:absolute;z-index:50;left:50%;top:50%;translate:-50% -50%;width:27cqw;pointer-events:none;transition:opacity .35s,filter .35s}
+  .va-t h3{font:400 9.4cqw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;margin:0 -10cqw .8cqw;text-align:center;white-space:nowrap}
   .va-d{margin:0;color:#2c2734}
   .va-e{position:absolute;inset:0;transition:filter .45s,opacity .45s}
-  .va-c{position:absolute;left:50%;top:50%;padding:0;border:0;background:none;cursor:inherit;border-radius:1.3cqw;will-change:transform,opacity}
-  .va-c img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;box-shadow:0 1cqw 2.4cqw rgba(30,20,50,.2);pointer-events:none}
-  .va-c[data-b="1"] img{filter:blur(2px)}.va-c[data-b="2"] img{filter:blur(4px)}.va-c[data-b="3"] img{filter:blur(6px)}
-  .va-c:focus-visible{outline:3px solid #6d23a3;outline-offset:4px}
-  .vari.zoom{cursor:zoom-out}
-  .vari.zoom .va-e{filter:blur(16px);opacity:.4;pointer-events:none}.vari.zoom .va-t{opacity:0;filter:blur(10px)}
+  .va-c{position:absolute;left:50%;top:50%;width:12.8cqw;height:12.8cqw;margin:-6.4cqw 0 0 -6.4cqw;padding:0;border:0;background:none;cursor:inherit;border-radius:1.5cqw;will-change:transform,opacity}
+  .va-c img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(17,16,20,.07)}
+  .va-c:focus-visible{outline:3px solid #111014;outline-offset:3px}
+  .vari.zoom{background:#f3f1ef;cursor:pointer}
+  .vari.zoom .va-e{filter:blur(20px);opacity:.42;pointer-events:none}.vari.zoom .va-t{opacity:0;filter:blur(10px)}
   .va-z{position:absolute;inset:0;z-index:200}.va-z[hidden]{display:none}
-  .va-z img{position:absolute;border-radius:18px;object-fit:cover;box-shadow:0 30px 70px rgba(30,20,50,.35);transform-origin:0 0}
-  .va-z p{position:absolute;margin:0;font:600 16px/1.3 Montserrat,system-ui,sans-serif;color:#16131c;transition:opacity .3s .15s}
-  .va-x{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;border-radius:50%;background:#16131c;color:#fff;font-size:17px;cursor:pointer}
-  .va-x:focus-visible{outline:3px solid #6d23a3;outline-offset:3px}
-  @media(max-width:700px){.vari{border-radius:20px;height:136vw}.va-t{width:62cqw}.va-t h3{font-size:19cqw;margin-bottom:2cqw}.va-c{border-radius:3cqw}.va-z p{font-size:14px}}
+  .va-z img{position:absolute;border-radius:16px;object-fit:cover;transform-origin:0 0}
+  .va-z p{position:absolute;margin:0;font:600 16px/1.3 Montserrat,system-ui,sans-serif;color:#111014;opacity:0;transition:opacity .15s}
+  .vari.zoom .va-z p{opacity:1;transition:opacity .3s .42s}
+  /* se cierra con un clic en cualquier parte; el botón solo se ve al usar el teclado */
+  .va-x{position:absolute;right:18px;top:18px;width:44px;height:44px;border:0;border-radius:50%;background:#111014;color:#fff;font-size:17px;opacity:0;cursor:pointer}.va-x:focus-visible{opacity:1;outline:3px solid #6d23a3;outline-offset:3px}
+  @media(max-width:700px){.vari{border-radius:20px;height:128vw}.va-t{width:60cqw}.va-t h3{font-size:17cqw;margin-bottom:2cqw}.va-c{width:25cqw;height:25cqw;margin:-12.5cqw 0 0 -12.5cqw;border-radius:3cqw}.va-z p{font-size:14px}}
   /* ===== DESCRIPCIONES: misma letra, interlineado y justificado en todas las marcas ===== */
   .stage .d,.stage .card,.stage .cd,.ed-d,.eq-d,.va-d,.client-head p{font:500 clamp(14px,1.42cqw,21px)/1.42 Montserrat,system-ui,sans-serif!important;text-align:justify!important;text-wrap:wrap!important;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:9 4 4}
   .stage.ky .cd{z-index:5}
@@ -608,7 +608,7 @@
 </article><article class="client mk" style="--c:#38c6f4">
 <div class="stage alx"><h3 class="sr">Altux</h3><div class="cab"><svg class="est" viewBox="0 0 800 300" aria-hidden="true"><defs><linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#aebfce"/><stop offset=".7" stop-color="#f2f7fb"/><stop offset="1" stop-color="#7f94a8"/></linearGradient></defs><text x="0" y="238" textLength="282">ALT</text><text x="420" y="238" textLength="112">X</text><path class="tubo" pathLength="1" d="M354 205V240Q354 284 400 284H590Q672 284 672 214" stroke="#0e86d0" stroke-width="20"/><path class="tubo" pathLength="1" d="M354 203Q312 203 312 158V60" stroke="#38c6f4" stroke-width="34"/><path class="tubo" pathLength="1" d="M354 203Q396 203 396 158V60" stroke="#38c6f4" stroke-width="34"/><g class="olv"><rect x="292" y="34" width="40" height="34" rx="15" fill="#0e86d0"/><rect x="376" y="34" width="40" height="34" rx="15" fill="#0e86d0"/></g><circle class="onda" cx="672" cy="136" r="84"/><circle class="onda" cx="672" cy="136" r="84"/><g class="camp"><rect x="658" y="196" width="28" height="34" rx="8" fill="#8ea3b6"/><circle cx="672" cy="136" r="76" fill="url(#met)"/><circle cx="672" cy="136" r="61" fill="#06305f"/><circle cx="672" cy="136" r="54" fill="#f3f9fd"/><path d="M660 106h24v18h18v24h-18v18h-24v-18h-18v-24h18z" fill="#0e86d0"/></g></svg><p class="d">Empresa que brinda diplomados de enfermería con certificación universitaria. Sus programas son virtuales e incluyen clases y talleres de auditoría y gestión en salud.</p></div><div class="sube"><div class="igshow stack" data-go="1400"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/altux-1.webp"><img src="assets/altux-1.webp" alt="Post de Altux" loading="lazy"></figure><figure data-src="assets/altux-2.webp"><img src="assets/altux-2.webp" alt="Post de Altux" loading="lazy"></figure><figure data-src="assets/altux-4.webp"><img src="assets/altux-4.webp" alt="Post de Altux" loading="lazy"></figure></div></div></div></div>
 </article><article class="client mk" style="--c:#16b8a6">
-<div class="vari"><div class="va-t"><h3>Variados</h3><p class="va-d">Piezas para distintos rubros: sorteos, servicios financieros, belleza, electrodomésticos, panadería y contenido para creadores.</p></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" data-r="1.0000" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="560" height="560" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-1.webp" data-r="0.5585" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-1.webp" alt="Rextie: servicios financieros" width="418" height="749" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" data-r="1.0000" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="560" height="560" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/beretta-banner.webp" data-r="3.3206" aria-label="Ampliar Beretta: banner para panadería"><img src="assets/mini-beretta-banner.webp" alt="Beretta: banner para panadería" width="1020" height="307" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" data-r="1.0000" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="560" height="560" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" data-r="1.0000" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="560" height="560" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" data-r="1.0000" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="560" height="560" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2.webp" data-r="0.8000" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="501" height="626" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" data-r="1.0515" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="574" height="546" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
+<div class="vari"><div class="va-t"><h3>Variados</h3><p class="va-d">Piezas para distintos rubros: sorteos, servicios financieros, belleza, electrodomésticos, asesorías y contenido para creadores.</p></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
 </article>
     </div>
   </section>
@@ -1227,46 +1227,45 @@ addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>listo&&L.medir
 })();
 </script>
 <script>
-/* Variados: esfera que gira sola, se arrastra y amplía la pieza al hacer clic */
+/* Variados: esfera libre. Se empuja en cualquier dirección, sigue rodando y frena suave; un clic amplía la pieza */
 {const st=document.querySelector('.vari'),es=st.querySelector('.va-e'),z=st.querySelector('.va-z'),zi=z.querySelector('img'),zp=z.querySelector('p'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* cada pieza aparece dos veces, en lados opuestos */
-const base=[...es.children];base.forEach(c=>{const d=c.cloneNode(true);d.tabIndex=-1;d.setAttribute('aria-hidden','true');es.append(d)});
-/* tres anillos: arriba, centro y abajo; pocas al centro para que se lea el título */
-const AN=[[7,-.74,0],[4,.04,.5],[7,.78,.35]],P=[];AN.forEach(([n,y,o])=>{for(let i=0;i<n;i++)P.push([(i+o)/n*Math.PI*2,y+(i%2?.11:-.11)])});
-const orden=[0,1,2,3,4,5,6, 7,8,16,17, 11,12,13,14,15,9,10],C=orden.map((k,i)=>({e:es.children[k],a:P[i][0],y:P[i][1],r:+es.children[k].dataset.r}));
-let W=0,H=0,ang=.3,inc=-.1,va=0,vi=0,vis=false,raf=0,ant=0,t0=0,arr=null,mov=0,abierta=null;
-const mide=()=>{W=st.clientWidth;H=st.clientHeight;const b=W<620?W*.25:W*.135;C.forEach(c=>{c.w=b*Math.sqrt(c.r);c.h=b/Math.sqrt(c.r);c.e.style.width=c.w+'px';c.e.style.height=c.h+'px'})};
-const pinta=ab=>{const ci=Math.cos(inc),si=Math.sin(inc),rx=W*(W<620?.36:.375),ry=H*.36;
-  C.forEach((c,i)=>{const q=Math.sqrt(1-Math.min(.72,c.y*c.y*.62)),X=Math.sin(c.a+ang)*q,Z0=Math.cos(c.a+ang)*q,Y=c.y*ci-Z0*si,Z=c.y*si+Z0*ci;
-    const k=Math.max(0,Math.min(1,ab*1.6-i*.035)),s=1-Math.pow(1-k,3),e=(.9+.2*Z)*(.3+.7*s);
-    c.e.style.transform='translate('+(X*rx*s-c.w/2).toFixed(1)+'px,'+(Y*ry*s-c.h/2).toFixed(1)+'px) scale('+e.toFixed(3)+')';
-    c.e.style.opacity=(s*(Z>-.1?1:Math.max(.3,1+(Z+.1)*.85))).toFixed(3);
-    const n=Math.round(Z*100)+(Z>0?101:0);if(c.n!==n)c.e.style.zIndex=c.n=n>0?n:Math.max(1,100+n>99?99:100+n);
-    const b=Z>-.15?0:Z>-.4?1:Z>-.65?2:3;if(c.b!==b)c.e.dataset.b=c.b=b})};
+/* cada pieza tiene su copia en el lado opuesto: nunca se ven las dos nítidas a la vez */
+const PT=[[-0.149,0.655,-0.741],[0.159,0.986,0.060],[0.856,-0.487,0.177],[-0.878,-0.432,-0.205],[0.331,0.229,0.915],[0.683,0.270,-0.679],[0.454,-0.620,-0.640]],C=[];
+[...es.children].forEach((e,i)=>{const d=e.cloneNode(true);d.tabIndex=-1;d.setAttribute('aria-hidden','true');es.append(d);C.push({e,p:[...PT[i]]},{e:d,p:PT[i].map(v=>-v)})});
+C.forEach(c=>c.im=c.e.querySelector('img'));
+const DERIVA=quieto?0:.07,FRENO=.95;/* giro en reposo (rad/s) y segundos que tarda en frenar */
+let W=0,H=0,vx=0,vy=0,sg=1,vis=false,raf=0,ant=0,t0=0,arr=null,mov=0,abierta=null;
+/* gira todos los puntos: a = horizontal, b = vertical, siempre respecto a la pantalla */
+const rota=(a,b)=>{const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);C.forEach(c=>{let[x,y,k]=c.p;[x,k]=[x*ca+k*sa,k*ca-x*sa];[y,k]=[y*cb+k*sb,k*cb-y*sb];const n=Math.hypot(x,y,k);c.p=[x/n,y/n,k/n]})};
+const RX=()=>W*(W<620?.345:.35),RY=()=>H*(W<620?.36:.345);
+const pinta=ab=>{const rx=RX(),ry=RY(),bl=Math.max(3.5,W*.0045);C.forEach((c,i)=>{const[x,y,k]=c.p,s=1-Math.pow(1-Math.max(0,Math.min(1,ab*1.5-i*.035)),3);
+  c.e.style.transform='translate3d('+(x*rx*s).toFixed(1)+'px,'+(y*ry*s).toFixed(1)+'px,0)';
+  c.e.style.opacity=(s*(k>.22?1:.2+.8*Math.pow((k+1)/1.22,1.5))).toFixed(3);
+  const n=k>0?51+Math.round(k*48):Math.round((k+1)*48)+1;if(c.n!==n)c.e.style.zIndex=c.n=n;
+  const b=k>.05?0:Math.round((.05-k)/1.05*8);if(c.b!==b){c.b=b;c.im.style.filter=b?'blur('+(b/8*bl).toFixed(1)+'px)':'';c.e.style.pointerEvents=k<-.35?'none':''}})};
 const cuadro=t=>{raf=0;const d=Math.min(.05,(t-ant)/1000||0);ant=t;t0=t0||t;
-  if(!abierta){if(!arr){va*=Math.pow(.05,d);vi*=Math.pow(.05,d);ang+=va*d+(quieto?0:.16*d);inc+=vi*d;inc+=(-.1-inc)*Math.min(1,d*.6)}inc=Math.max(-.55,Math.min(.45,inc));pinta(quieto?1:Math.min(1,(t-t0)/1100))}
+  if(!abierta){if(!arr){const f=Math.exp(-d/FRENO);vx=sg*DERIVA+(vx-sg*DERIVA)*f;vy*=f;rota(vx*d,vy*d)}pinta(quieto?1:Math.min(1,(t-t0)/900))}
   if(vis)raf=requestAnimationFrame(cuadro)};
 const anda=()=>{if(!raf&&vis){ant=performance.now();raf=requestAnimationFrame(cuadro)}};
 const ioV=new IntersectionObserver(e=>{vis=e[0].isIntersecting;anda()},{threshold:.15});ioV.observe(st);
-const roV=new ResizeObserver(()=>{mide();pinta(t0?1:0);if(abierta)coloca()});roV.observe(st);
-/* arrastrar */
-st.addEventListener('pointerdown',e=>{if(abierta||e.button)return;arr={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId};mov=0;va=vi=0});
-addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;const dx=e.clientX-arr.x,dy=e.clientY-arr.y,dt=Math.max(8,e.timeStamp-arr.t)/1000;mov+=Math.abs(dx)+Math.abs(dy);if(mov>6)st.classList.add('gira');
-  const g=2.6/W;ang+=dx*g;va=Math.max(-5,Math.min(5,dx*g/dt));if(e.pointerType==='mouse'){inc-=dy*g;vi=Math.max(-3,Math.min(3,-dy*g/dt))}arr.x=e.clientX;arr.y=e.clientY;arr.t=e.timeStamp});
-const suelta=e=>{if(!arr||e.pointerId!==arr.id)return;if(e.timeStamp-arr.t>90)va=vi=0;arr=null;st.classList.remove('gira')};
+/* arrastrar: la pieza de adelante acompaña al cursor; al soltar conserva la velocidad */
+st.addEventListener('pointerdown',e=>{if(abierta||e.button)return;arr={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId};mov=0;vx=vy=0});
+addEventListener('pointermove',e=>{if(!arr||e.pointerId!==arr.id)return;const dx=e.clientX-arr.x,dy=e.clientY-arr.y,dt=Math.max(4,e.timeStamp-arr.t)/1000;mov+=Math.abs(dx)+Math.abs(dy);if(mov>6)st.classList.add('gira');
+  const a=dx/RX()*1.3,b=dy/RY()*1.15,m=Math.min(1,dt/.045),q=v=>Math.max(-7,Math.min(7,v));rota(a,b);vx+=(q(a/dt)-vx)*m;vy+=(q(b/dt)-vy)*m;if(Math.abs(vx)>.2)sg=Math.sign(vx);arr.x=e.clientX;arr.y=e.clientY;arr.t=e.timeStamp});
+const suelta=e=>{if(!arr||e.pointerId!==arr.id)return;if(e.timeStamp-arr.t>110)vx=vy=0;arr=null;st.classList.remove('gira')};
 addEventListener('pointerup',suelta);addEventListener('pointercancel',suelta);
-/* ampliar */
-const destino=()=>{const r=abierta.r,mw=W*(W<620?.9:.8),mh=H*(W<620?.76:.84),w=Math.min(mw,mh*r);return{w,h:w/r,x:(W-w)/2,y:(H-w/r)/2+12}};
-const coloca=()=>{const d=destino();zi.style.cssText='left:'+d.x+'px;top:'+d.y+'px;width:'+d.w+'px;height:'+d.h+'px';zp.style.left=d.x+'px';zp.style.top=d.y-28+'px';return d};
+/* ampliar: crece con un rebote corto desde su lugar y vuelve a él */
+const destino=()=>{const w=Math.min(W*.9,H*.82);return{w,x:(W-w)/2,y:(H-w)/2+10}};
+const coloca=()=>{const d=destino();zi.style.cssText='left:'+d.x+'px;top:'+d.y+'px;width:'+d.w+'px;height:'+d.w+'px';zp.style.left=d.x+'px';zp.style.top=d.y-28+'px'};
 const vuelo=()=>{const a=st.getBoundingClientRect(),b=abierta.e.getBoundingClientRect(),f=W/a.width,d=destino();return'translate('+((b.left-a.left)*f-d.x)+'px,'+((b.top-a.top)*f-d.y)+'px) scale('+b.width*f/d.w+')'};
-const OP={duration:quieto?0:520,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'};
-const abre=c=>{abierta=c;const im=c.e.querySelector('img');zi.src=im.src;zi.alt=zp.textContent=im.alt;const hd=new Image();hd.onload=()=>{if(abierta===c)zi.src=hd.src};hd.src=c.e.dataset.hd;
-  z.hidden=false;coloca();zi.getAnimations().forEach(a=>a.cancel());zi.animate([{transform:vuelo()},{transform:'none'}],OP);c.e.style.visibility='hidden';st.classList.add('zoom');z.querySelector('.va-x').focus({preventScroll:true})};
-const cierra=()=>{const c=abierta;if(!c||c.sale)return;c.sale=true;st.classList.remove('zoom');zp.textContent='';const a=zi.animate([{transform:'none'},{transform:vuelo()}],{...OP,duration:quieto?0:380});
-  a.onfinish=()=>{z.hidden=true;c.e.style.visibility='';c.sale=false;abierta=null;a.cancel();if(c.e.tabIndex>=0)c.e.focus({preventScroll:true})}};
+const abre=c=>{abierta=c;vx=vy=0;zi.src=c.im.src;zi.alt=zp.textContent=c.im.alt;const hd=new Image();hd.src=c.e.dataset.hd;hd.decode().then(()=>{if(abierta===c)zi.src=hd.src}).catch(()=>{});
+  z.hidden=false;coloca();zi.getAnimations().forEach(a=>a.cancel());zi.animate([{transform:vuelo()},{transform:'none'}],{duration:quieto?0:560,easing:'cubic-bezier(.3,1.22,.45,1)',fill:'both'});c.e.style.visibility='hidden';st.classList.add('zoom');z.querySelector('.va-x').focus({preventScroll:true})};
+const cierra=()=>{const c=abierta;if(!c||c.sale)return;c.sale=true;st.classList.remove('zoom');const a=zi.animate([{transform:'none'},{transform:vuelo()}],{duration:quieto?0:460,easing:'cubic-bezier(.3,1.02,.45,1)',fill:'both'});
+  a.onfinish=()=>{z.hidden=true;c.e.style.visibility='';c.sale=false;abierta=null;if(c.e.tabIndex>=0)c.e.focus({preventScroll:true})}};
 C.forEach(c=>c.e.addEventListener('click',e=>{if((e.detail&&mov>6)||abierta)return;abre(c)}));
 z.addEventListener('click',cierra);addEventListener('keydown',e=>{if(e.key==='Escape')cierra()});
-mide();pinta(0)}
+const roV=new ResizeObserver(()=>{W=st.clientWidth;H=st.clientHeight;pinta(t0?1:0);if(abierta)coloca()});roV.observe(st);
+rota(.35,.2)}
 </script>
 </body>
 </html>
