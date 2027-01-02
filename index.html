@@ -577,11 +577,12 @@
   .edi .ed-exc .ed-nm{color:#ffcf1a}.edi .ed-chi .ed-nm{color:#4cc9f0}
 
   /* Manito: avisa que las fotos de Variados se pueden tocar */
-  .mano{position:absolute;z-index:60;right:2.4cqw;top:1.6cqw;width:max(54px,5.4cqw);height:auto;overflow:visible;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+  .mano{position:absolute;z-index:60;left:calc(50% - 15.6cqw);top:calc(50% - 8.2cqw);width:max(40px,5cqw);height:auto;overflow:visible;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
   .mano g{animation:toca 2.2s steps(1) infinite}.mano .ry{animation:chispa 2.2s steps(1) infinite}
   @keyframes toca{0%,100%{transform:none}30%{transform:translateY(-1px)}42%{transform:translateY(1px)}56%{transform:none}}
   @keyframes chispa{0%,100%{opacity:0}42%{opacity:1;transform:none}58%{opacity:1;transform:translateY(-1px)}74%{opacity:1;transform:none}92%{opacity:0}}
   .vari.zoom .mano{opacity:0}
+  @media(max-width:700px){.mano{left:calc(50% - 33cqw);top:calc(50% - 15cqw);width:42px}}
   .p.ab5{z-index:100}
   @media(prefers-reduced-motion:reduce){.mano g,.mano .ry{animation:none}}
 </style>
