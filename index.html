@@ -25,13 +25,6 @@
   .silk canvas.ready{opacity:1}
   .wrap{max-width:1500px;margin:0 auto;padding:0 28px}
 
-  header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-  .logo{font-family:var(--serif);font-size:1.5rem;white-space:nowrap}
-  nav a{white-space:nowrap}
-  nav{display:flex;gap:28px;font-size:.92rem}
-  nav a{color:var(--muted);transition:color .2s}
-  nav a:hover{color:var(--ink)}
 
 
   /* ===== HERO ===== */
@@ -547,21 +540,56 @@
   .vari.zoom{background:none}.va-z p{color:#fff}.va-x{background:#fff;color:#111014}
   @media(max-width:700px){.client.mk{margin-bottom:15vh}}
   @media(prefers-reduced-motion:reduce){.halo::before{animation:none}}
+
+/* ===== MENÚ TELÓN ===== */
+:where(.p) section{padding:0;margin:0}
+.p{position:sticky;top:0;z-index:40;height:64px;font-family:Montserrat,system-ui,sans-serif;--am:#f4d21f;--cu:cubic-bezier(.3,.9,.25,1)}
+.p button{font:600 15px/1.2 Montserrat,system-ui,sans-serif;border:0;background:none;color:inherit;cursor:pointer}
+.p :is(a,button):focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.p .n{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:#fff}
+.p .st{fill:currentColor;width:22px;height:22px;display:block;flex:none}
+.p .bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 max(28px,calc(50vw - 722px));background:rgba(5,5,6,.9)}
+/* contenido común */
+.p .nm{display:block;font:400 clamp(44px,6.2vw,92px)/1.08 Anton,Impact,sans-serif;white-space:nowrap}
+.p .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.p .w a{display:block}.p .w span{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:rgba(128,110,150,.2)}
+.p .w img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .5s var(--cu)}.p .w a:hover img{scale:1.07}
+.p .w b{display:block;margin-top:12px;font-size:18px;line-height:1.25}.p .w small{font-size:14px;line-height:1.4;display:block;margin-top:3px}
+.p .ro{list-style:none;margin-top:14px;font-weight:600;font-size:18px;line-height:1.55}.p .ro li{display:inline}.p .ro li+li::before{content:" / "}
+.p .y{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:center}.p .y p{font-size:17px;line-height:1.5}
+.p dl{margin:16px 0 18px}.p dl div{display:flex;gap:16px;padding:7px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.p dt{width:104px;flex:none;font-weight:700}.p dd{font-weight:500}
+.p .go{display:inline-block;font-weight:700;padding:11px 0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.p .m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:center}.p .m p{font-weight:600;font-size:clamp(16px,1.5vw,21px);line-height:1.45;max-width:32em;margin-bottom:16px}
+.p .ma{display:flex;width:fit-content;max-width:100%;align-items:center;gap:12px;min-height:52px;padding:6px 20px 6px 8px;border-radius:99px;background:#fff;color:#15111c;font-weight:700;font-size:clamp(14px,1.3vw,18px)}.p .ma svg{width:38px;height:38px;flex:none}.p .ma span{overflow-wrap:anywhere}
+/* 5. Telón: cae y muestra las pestañas como títulos gigantes */
+.p5 .bar{position:relative;z-index:2;transition:background-color .4s}.p5.ab5 .bar{background:none}.p5 .ab{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 18px 0 22px;border-radius:99px;background:#fff;color:#1b1226}.ab .st{color:#8a1fc4;transition:rotate .7s var(--cu)}.ab5 .ab .st{rotate:135deg}
+.te{overscroll-behavior:contain;position:fixed;inset:0;padding:78px max(28px,calc(50vw - 722px)) 32px;background:linear-gradient(#5b1a8f,#7d25b8);color:#fff;transform:translateY(-102%);visibility:hidden;transition:transform .85s cubic-bezier(.75,0,.2,1),visibility 0s .85s;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center}
+.ab5 .te{transform:none;visibility:visible;transition:transform .85s cubic-bezier(.75,0,.2,1)}
+.fi{border-bottom:2px solid rgba(255,255,255,.28)}.fi>button{display:flex!important;align-items:center;justify-content:space-between;width:100%;text-align:left;font:400 clamp(50px,13.5vh,130px)/1.18 Anton,Impact,sans-serif!important;text-transform:uppercase;color:transparent!important;-webkit-text-stroke:1.5px #fff;transition:color .35s,font-size .6s var(--cu)}
+.fi>button .st{width:.42em;height:.42em;color:#f4d21f;scale:0;rotate:-90deg;transition:scale .5s var(--cu),rotate .5s var(--cu)}.fi>button:hover,.fi.on>button{color:#fff!important}.fi.on>button{font-size:clamp(40px,8vh,76px)!important}.fi.on>button .st{scale:1;rotate:0deg}
+.ac{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--cu)}.fi.on .ac{grid-template-rows:1fr}.ac>section{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .6s}.fi.on .ac>section{visibility:visible}.ac>section>*{margin:8px 0 26px}.te .w span{aspect-ratio:16/10;max-height:34vh;width:100%}.te .nm{font-size:clamp(44px,6vw,84px);color:#f4d21f}
+@media(max-width:800px){.p .bar{padding-inline:16px}.p .n{font-size:20px}.p .w{grid-template-columns:1fr 1fr;gap:14px}.p .w b{font-size:15px;margin-top:8px}.p .w small{font-size:13px}.p .y,.p .m{grid-template-columns:minmax(0,1fr);gap:14px}.p .ro{font-size:15px;margin-top:8px}.p .y p{font-size:15px}.p dl{margin:10px 0 6px;font-size:14px}
+ .te{padding:72px 16px 24px}.fi>button{font-size:58px!important}.fi.on>button{font-size:44px!important}.ac>section>*{margin:4px 0 16px}}
+@media(prefers-reduced-motion:reduce){.p,.p *{animation:none!important;transition:none!important}}
+
+  /* ===== TÍTULOS CON EL COLOR DE SU MARCA (Altux se queda en blanco) ===== */
+  .stage.v1 h3,.stage.v1 h3 *{color:#35c566!important}
+  .stage.mesa .big,.etq .eq-nm,.edi .ed-kam .ed-nm{color:#4f8dff}
+  .edi .ed-exc .ed-nm{color:#ffcf1a}.edi .ed-chi .ed-nm{color:#4cc9f0}
+
+  /* Manito: avisa que las fotos de Variados se pueden tocar */
+  .mano{position:absolute;z-index:60;right:2.4cqw;top:1.6cqw;width:max(54px,5.4cqw);height:auto;overflow:visible;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+  .mano g{animation:toca 2.2s steps(1) infinite}.mano .ry{animation:chispa 2.2s steps(1) infinite}
+  @keyframes toca{0%,100%{transform:none}30%{transform:translateY(-1px)}42%{transform:translateY(1px)}56%{transform:none}}
+  @keyframes chispa{0%,100%{opacity:0}42%{opacity:1;transform:none}58%{opacity:1;transform:translateY(-1px)}74%{opacity:1;transform:none}92%{opacity:0}}
+  .vari.zoom .mano{opacity:0}
+  .p.ab5{z-index:100}
+  @media(prefers-reduced-motion:reduce){.mano g,.mano .ry{animation:none}}
 </style>
 </head>
 <body>
 <div class="silk" aria-hidden="true"><canvas id="silk"></canvas></div>
 
-<header>
-  <div class="wrap">
-    <a href="#" class="logo">Andrea Estrada</a>
-    <nav>
-      <a href="#social">Trabajos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </div>
-</header>
+<header class="p p5"><div class="bar"><a class="n" href="#">Andrea Estrada</a><button type="button" class="ab" aria-expanded="false"><span>Conóceme</span><svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg></button></div><div class="te" inert><div class="fi" data-i="0"><button type="button" id="k50" data-i="0" aria-expanded="false"><span>Trabajos</span><svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg></button><div class="ac"><section inert><div class="w"><a href="#social"><span><img src="assets/renian-campana-salud.webp" alt="" loading="lazy"></span><b>Social Media</b><small>Renian, Digital Vet, Inka Lam y más</small></a><a href="#editorial"><span><img src="assets/ed-kamaly-1.webp" alt="" loading="lazy"></span><b>Diseño Editorial</b><small>Catálogos y brochures</small></a><a href="#etiquetas"><span><img src="assets/et-fibras.webp" alt="" loading="lazy"></span><b>Etiquetas</b><small>Empaques de Aceros Kamaly</small></a><a href="#otros"><span><img src="assets/urban-1.webp" alt="" loading="lazy"></span><b>Otros post</b><small>Urban Roller, BikeMX, Altux y más</small></a></div></section></div></div><div class="fi" data-i="1"><button type="button" id="k51" data-i="1" aria-expanded="false"><span>Sobre mí</span><svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg></button><div class="ac"><section inert><div class="y"><div><strong class="nm">Andrea Estrada</strong><ul class="ro"><li>Diseñadora Gráfica</li><li>Comunicadora Audiovisual</li><li>Content Manager</li><li>Redactora</li></ul></div><div><p>Me destaco por mi capacidad de adaptación y evolución dentro de los entornos laborales.</p><dl><div><dt>2025 – 2026</dt><dd>Universidad ESAN</dd></div><div><dt>2025</dt><dd>Inka Lam &amp; Aceros Kamaly</dd></div><div><dt>2023 – 2024</dt><dd>Renian &amp; Digital Vet</dd></div></dl><a class="go" href="#sobre-mi">Ver toda mi experiencia</a></div></div></section></div></div><div class="fi" data-i="2"><button type="button" id="k52" data-i="2" aria-expanded="false"><span>Contacto</span><svg class="st" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 31 69 47 100 50C69 53 53 69 50 100C47 69 31 53 0 50C31 47 47 31 50 0Z"/></svg></button><div class="ac"><section inert><div class="m"><strong class="nm">Andrea Estrada</strong><div><p>Diseñadora Gráfica / Comunicadora Audiovisual / Content Manager / Redactora</p><a class="ma" href="mailto:andreaa.estrada.g@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#4285f4" d="M5 8v9h2.6v-6.2z"/><path fill="#34a853" d="M19 8v9h-2.6v-6.2z"/><path fill="#fbbc04" d="M19 8.2v2.6l-2.6 2V9.9z"/><path fill="#ea4335" d="M5 8.4V7.2c0-.9 1-1.4 1.7-.9L12 10l5.300-3.700c.7-.5 1.700 0 1.700.9v1.200L12 13.600z"/></svg><span>andreaa.estrada.g@gmail.com</span></a><a class="go" href="https://www.behance.net/andreaaestrada" target="_blank" rel="noopener">Ver mi Behance</a></div></div></section></div></div></div></header>
 
 <main>
   <div class="wrap hero-wrap">
@@ -632,7 +660,7 @@
 </article><article class="client mk" style="--c:#38c6f4"><div class="halo" aria-hidden="true" style="--h:#1f9fe0;--hf:0.58"></div>
 <div class="stage alx"><h3 class="sr">Altux</h3><div class="cab"><svg class="est" viewBox="0 0 800 300" aria-hidden="true"><defs><linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#aebfce"/><stop offset=".7" stop-color="#f2f7fb"/><stop offset="1" stop-color="#7f94a8"/></linearGradient></defs><text x="0" y="238" textLength="282">ALT</text><text x="420" y="238" textLength="112">X</text><path class="tubo" pathLength="1" d="M354 205V240Q354 284 400 284H590Q672 284 672 214" stroke="#0e86d0" stroke-width="20"/><path class="tubo" pathLength="1" d="M354 203Q312 203 312 158V60" stroke="#38c6f4" stroke-width="34"/><path class="tubo" pathLength="1" d="M354 203Q396 203 396 158V60" stroke="#38c6f4" stroke-width="34"/><g class="olv"><rect x="292" y="34" width="40" height="34" rx="15" fill="#0e86d0"/><rect x="376" y="34" width="40" height="34" rx="15" fill="#0e86d0"/></g><circle class="onda" cx="672" cy="136" r="84"/><circle class="onda" cx="672" cy="136" r="84"/><g class="camp"><rect x="658" y="196" width="28" height="34" rx="8" fill="#8ea3b6"/><circle cx="672" cy="136" r="76" fill="url(#met)"/><circle cx="672" cy="136" r="61" fill="#06305f"/><circle cx="672" cy="136" r="54" fill="#f3f9fd"/><path d="M660 106h24v18h18v24h-18v18h-24v-18h-18v-24h18z" fill="#0e86d0"/></g></svg><p class="d">Empresa que brinda diplomados de enfermería con certificación universitaria. Sus programas son virtuales e incluyen clases y talleres de auditoría y gestión en salud.</p></div><div class="sube"><div class="igshow stack" data-go="1400"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/altux-1.webp"><img src="assets/altux-1.webp" alt="Post de Altux" loading="lazy"></figure><figure data-src="assets/altux-2.webp"><img src="assets/altux-2.webp" alt="Post de Altux" loading="lazy"></figure><figure data-src="assets/altux-4.webp"><img src="assets/altux-4.webp" alt="Post de Altux" loading="lazy"></figure></div></div></div></div>
 </article><article class="client mk" style="--c:#16b8a6"><div class="halo" aria-hidden="true" style="--h:#8a2be2;--hf:0.62"></div>
-<div class="vari"><div class="va-t"><h3>Variados</h3></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
+<div class="vari"><svg class="mano" viewBox="-1 -6 17 24" shape-rendering="crispEdges" aria-hidden="true"><path class="ry" fill="#f29fbd" d="M5.500-4.500h1v2.500h-1zM1-3h1v1h-1zM2-2h1v1h-1zM10-3h1v1h-1zM9-2h1v1h-1zM0 0h2v1h-2zM10 0h2v1h-2z"/><g><path fill="#f29fbd" d="M5 0h2v1h-2zM4 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM4 4h1v1h-1zM7 4h5v1h-5zM4 5h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM1 6h2v1h-2zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM3 7h2v1h-2zM14 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM3 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM4 13h1v1h-1zM12 13h1v1h-1zM5 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM5 15h8v1h-8z"/><path fill="#f5f4f5" d="M5 1h2v1h-2zM5 2h2v1h-2zM5 3h2v1h-2zM5 4h2v1h-2zM5 5h2v1h-2zM8 5h2v1h-2zM11 5h1v1h-1zM5 6h2v1h-2zM8 6h2v1h-2zM11 6h1v1h-1zM13 6h1v1h-1zM1 7h2v1h-2zM5 7h9v1h-9zM1 8h3v1h-3zM5 8h9v1h-9zM2 9h5v1h-5zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM3 10h4v1h-4zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h2v1h-2zM3 11h4v1h-4zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM4 12h3v1h-3zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM5 13h7v1h-7zM6 14h4v1h-4zM11 14h1v1h-1z"/></g></svg><div class="va-t"><h3>Variados</h3></div><div class="va-e"><button type="button" class="va-c" data-hd="assets/var-sorteo.webp" aria-label="Ampliar Pet Travel: sorteo"><img src="assets/mini-var-sorteo.webp" alt="Pet Travel: sorteo" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/rextie-2-cuadrada.webp" aria-label="Ampliar Rextie: servicios financieros"><img src="assets/mini-rextie-2.webp" alt="Rextie: servicios financieros" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-itse.webp" aria-label="Ampliar ITSE: inspección técnica"><img src="assets/mini-var-itse.webp" alt="ITSE: inspección técnica" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-belleza.webp" aria-label="Ampliar Belleza natural"><img src="assets/mini-var-belleza.webp" alt="Belleza natural" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/chalan.webp" aria-label="Ampliar Chalán Churrazo: contenido para creador"><img src="assets/mini-chalan.webp" alt="Chalán Churrazo: contenido para creador" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-ventrix.webp" aria-label="Ampliar Ventrix: electrodomésticos"><img src="assets/mini-var-ventrix.webp" alt="Ventrix: electrodomésticos" width="600" height="600" loading="lazy" draggable="false"></button><button type="button" class="va-c" data-hd="assets/var-academicos.webp" aria-label="Ampliar Asesoría de trabajos académicos"><img src="assets/mini-var-academicos.webp" alt="Asesoría de trabajos académicos" width="600" height="600" loading="lazy" draggable="false"></button></div><div class="va-z" role="dialog" aria-label="Pieza ampliada" hidden><p></p><img alt=""><button type="button" class="va-x" aria-label="Cerrar">✕</button></div></div>
 </article>
     </div>
   </section>
@@ -1335,6 +1363,21 @@ rota(4.2,1.2)}
   const C={'ed-kam':'#2f74ee','ed-exc':'#8a4bff','ed-chi':'#35b8e6','ed-alt':'#1c8fd8'},P=[...document.querySelectorAll('.ed-pn')];if(!P.length)return;const h=P[0].closest('.client').querySelector('.halo');
   const tono=()=>{const p=P.find(x=>x.classList.contains('on'));for(const k in C)if(p&&p.classList.contains(k))h.style.setProperty('--h',C[k])};
   const ob=new MutationObserver(tono);P.forEach(p=>ob.observe(p,{attributes:true,attributeFilter:['class']}));tono();
+})();
+</script>
+<script>
+/* Menú telón: baja, abre una pestaña a la vez y se cierra con Escape, con la X o al elegir un enlace */
+(function(){
+  const p=document.querySelector('.p5'),te=p.querySelector('.te'),ab=p.querySelector('.ab'),F=[...p.querySelectorAll('.fi')];
+  const pestana=i=>F.forEach((f,j)=>{const on=j===i;f.classList.toggle('on',on);f.querySelector('button').setAttribute('aria-expanded',on);f.querySelector('section').inert=!on});
+  const telon=v=>{p.classList.toggle('ab5',v);ab.setAttribute('aria-expanded',v);ab.querySelector('span').textContent=v?'Cerrar':'Conóceme';te.inert=!v;if(!v)pestana(-1)};
+  F.forEach((f,i)=>f.querySelector('button').addEventListener('click',()=>pestana(f.classList.contains('on')?-1:i)));
+  ab.addEventListener('click',()=>telon(!p.classList.contains('ab5')));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('ab5')){telon(false);ab.focus()}});
+  p.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))telon(false)});
+  /* con el telón abajo, la página de atrás no se mueve */
+  const quieta=e=>{e.stopPropagation();if(te.scrollHeight<=te.clientHeight+1)e.preventDefault()};
+  te.addEventListener('wheel',quieta,{passive:false});te.addEventListener('touchmove',quieta,{passive:false});
 })();
 </script>
 </body>
