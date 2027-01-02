@@ -507,7 +507,7 @@
   .vari{container-type:inline-size;position:relative;overflow:hidden;border-radius:30px;background:#fdfdfd;color:#111014;height:min(60vw,860px);user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;transition:background-color .45s}
   .vari.gira{cursor:grabbing}
   .va-t{position:absolute;z-index:50;left:50%;top:50%;translate:-50% -50%;pointer-events:none;transition:opacity .35s,filter .35s}
-  .va-t h3{font:700 5cqw/1.1 Montserrat,system-ui,sans-serif;text-transform:none;letter-spacing:-.03em;margin:0;text-align:center;white-space:nowrap;color:#8a1fc4}
+  .va-t h3{font:700 5cqw/1.1 Montserrat,system-ui,sans-serif;text-transform:none;letter-spacing:-.03em;margin:0;text-align:center;white-space:nowrap;color:#8a1fc4;background:linear-gradient(#a02fdc,#7416ab);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .12cqw .1cqw rgba(70,10,110,.22)) drop-shadow(0 .6cqw .9cqw rgba(109,35,163,.3))}
   .va-e{position:absolute;inset:0;transition:filter .45s,opacity .45s}
   .va-c{position:absolute;left:50%;top:50%;width:16.4cqw;height:16.4cqw;margin:-8.2cqw 0 0 -8.2cqw;padding:0;border:0;background:none;cursor:inherit;border-radius:1.5cqw;will-change:transform,opacity}
   .va-c img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(17,16,20,.07)}
@@ -1020,15 +1020,43 @@ items.forEach(it=>{
 })();
 </script>
 <script src="assets/lenis.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<!-- TEMPORAL: control para comparar el scroll. Al decidir, se borra este control y la opción que no quede -->
+<style>
+  .cmp{position:fixed;z-index:40;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:#fff;color:#15111c;box-shadow:0 10px 34px rgba(0,0,0,.45);font:600 14px/1 Montserrat,system-ui,sans-serif;white-space:nowrap}
+  .cmp span{padding:0 6px 0 14px}.cmp button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}
+  .cmp button:hover{background:#eee8f6}.cmp button[aria-pressed=true]{background:#6d23a3;color:#fff}.cmp button:focus-visible{outline:3px solid #a63dff;outline-offset:2px}
+</style>
+<div class="cmp" role="group" aria-label="Comparar scroll"><span>Scroll</span><button type="button" data-s="normal">Normal</button><button type="button" data-s="lenis">Lenis</button><button type="button" data-s="gsap">GSAP</button></div>
 <script>
-/* Scroll suave en toda la página (Lenis). En celular se mantiene el scroll propio del teléfono */
-if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  window.lenis=new Lenis({autoRaf:true,lerp:.09,anchors:true});
-  document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(0)});
+/* Scroll de la página: normal, Lenis o GSAP. En celular las tres usan el scroll propio del teléfono */
+(function(){
+  const visor=document.querySelector('.lb'),raiz=document.documentElement,abierto=()=>visor&&visor.classList.contains('on');
+  const tope=()=>raiz.scrollHeight-innerHeight,lim=v=>Math.max(0,Math.min(tope(),v));
+  let modo='',lenis=null,meta=0,tw=null;const p={y:0};
+  /* GSAP: cada giro de la rueda alarga un mismo recorrido que acelera y frena suave */
+  if(window.gsap)gsap.ticker.lagSmoothing(0);/* si el equipo va lento, igual llega a tiempo */
+  const para=()=>{if(tw){tw.kill();tw=null}};
+  const va=(y,dur,ease)=>{para();p.y=scrollY;meta=lim(y);tw=gsap.to(p,{y:meta,duration:dur,ease,onUpdate:()=>scrollTo(0,p.y),onComplete:()=>tw=null})};
+  const rueda=e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(abierto())return;
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);va((tw?meta:scrollY)+d,1.2,'power3.out')};
+  function usa(m){
+    para();removeEventListener('wheel',rueda);if(lenis){lenis.destroy();lenis=null}
+    modo=m;raiz.style.scrollBehavior=m==='gsap'?'auto':'';
+    if(m==='lenis'){lenis=new Lenis({autoRaf:true,lerp:.09,anchors:true});if(abierto())lenis.stop()}
+    if(m==='gsap')addEventListener('wheel',rueda,{passive:false});
+    document.querySelectorAll('.cmp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===m));
+  }
+  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,para,{passive:true}));
+  /* enlaces del menú y nombre */
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href'),d=h==='#'?null:document.querySelector(h);
+    if(modo==='gsap'){e.preventDefault();va(d?d.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(d).scrollMarginTop):0,1.4,'power3.inOut')}
+    else if(modo==='lenis'&&!d){e.preventDefault();lenis.scrollTo(0)}});
   /* con una imagen ampliada, la página de atrás no se mueve */
-  const visor=document.querySelector('.lb');
-  if(visor)new MutationObserver(()=>visor.classList.contains('on')?lenis.stop():lenis.start()).observe(visor,{attributes:true,attributeFilter:['class']});
-}
+  if(visor)new MutationObserver(()=>{if(abierto())para();if(lenis)abierto()?lenis.stop():lenis.start()}).observe(visor,{attributes:true,attributeFilter:['class']});
+  document.querySelectorAll('.cmp button').forEach(b=>b.addEventListener('click',()=>usa(b.dataset.s)));
+  usa(matchMedia('(prefers-reduced-motion:reduce)').matches?'normal':'lenis');
+})();
 </script>
 <script>
 /* Portada tipo telón, ligada al scroll: k va de 0 (arriba) a 1 (Social Media ya en su sitio). Después, scroll normal */
