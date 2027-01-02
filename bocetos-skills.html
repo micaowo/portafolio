@@ -1447,12 +1447,11 @@ rota(4.2,1.2)}
   /* cada grupo pasa solo; con un clic se queda quieto en el que elegiste */
   const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const rota=(caja,B,ver)=>{let i=0,fijo=quieto;const pon=k=>{i=k;ver(k)};B.forEach((b,k)=>b.addEventListener('click',()=>{fijo=true;pon(k)}));
-    setInterval(()=>{if(!fijo&&!document.hidden&&caja.offsetParent&&cv.getAttribute('aria-expanded')==='true'&&ab.getAttribute('aria-expanded')==='true')pon((i+1)%B.length)},3200)};
+    setInterval(()=>{if(!fijo&&!document.hidden&&caja.offsetParent&&cv.getAttribute('aria-expanded')==='true'&&ab.getAttribute('aria-expanded')==='true')pon((i+1)%B.length)},2000)};
   const F=[...document.querySelectorAll('.fl button')],R=[...document.querySelectorAll('.gr2 .te8')],fl=document.querySelector('.fl');
   rota(fl,F,k=>{F.forEach((x,j)=>x.setAttribute('aria-pressed',j===k));R.forEach((x,j)=>x.classList.toggle('on',j===k));const b=F[k];fl.scrollTo({left:b.offsetLeft-fl.offsetLeft-20,behavior:'smooth'})});
   const K=[...document.querySelectorAll('.k4 button')];
   rota(document.querySelector('.k4'),K,k=>K.forEach((x,j)=>{x.classList.toggle('on',j===k);x.setAttribute('aria-expanded',j===k)}));
-  S[0].click();
 })();
 </script>
 </body>
