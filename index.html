@@ -15,9 +15,7 @@
     --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  html.lenis{scroll-behavior:auto;height:auto}
-  html.lenis-stopped{overflow:clip}
+  html{scroll-behavior:auto}
   body{background:var(--bg);position:relative;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
 
@@ -1019,43 +1017,54 @@ items.forEach(it=>{
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);update();
 })();
 </script>
-<script src="assets/lenis.min.js"></script>
 <script src="assets/gsap.min.js"></script>
-<!-- TEMPORAL: control para comparar el scroll. Al decidir, se borra este control y la opción que no quede -->
+<script src="assets/ScrollTrigger.min.js"></script>
+<!-- TEMPORAL: botones para probar el snap. Al decidir, se borra este control -->
 <style>
   .cmp{position:fixed;z-index:40;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:#fff;color:#15111c;box-shadow:0 10px 34px rgba(0,0,0,.45);font:600 14px/1 Montserrat,system-ui,sans-serif;white-space:nowrap}
   .cmp span{padding:0 6px 0 14px}.cmp button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}
   .cmp button:hover{background:#eee8f6}.cmp button[aria-pressed=true]{background:#6d23a3;color:#fff}.cmp button:focus-visible{outline:3px solid #a63dff;outline-offset:2px}
 </style>
-<div class="cmp" role="group" aria-label="Comparar scroll"><span>Scroll</span><button type="button" data-s="normal">Normal</button><button type="button" data-s="lenis">Lenis</button><button type="button" data-s="gsap">GSAP</button></div>
+<div class="cmp" role="group" aria-label="Snap scrolling"><span>Snap</span><button type="button" data-s="si">Activado</button><button type="button" data-s="no">Desactivado</button></div>
 <script>
-/* Scroll de la página: normal, Lenis o GSAP. En celular las tres usan el scroll propio del teléfono */
+/* Scroll suave con GSAP y anclaje (snap) al centro de cada tarjeta con ScrollTrigger */
 (function(){
-  const visor=document.querySelector('.lb'),raiz=document.documentElement,abierto=()=>visor&&visor.classList.contains('on');
-  const tope=()=>raiz.scrollHeight-innerHeight,lim=v=>Math.max(0,Math.min(tope(),v));
-  let modo='',lenis=null,meta=0,tw=null;const p={y:0};
-  /* GSAP: cada giro de la rueda alarga un mismo recorrido que acelera y frena suave */
-  if(window.gsap)gsap.ticker.lagSmoothing(0);/* si el equipo va lento, igual llega a tiempo */
-  const para=()=>{if(tw){tw.kill();tw=null}};
-  const va=(y,dur,ease)=>{para();p.y=scrollY;meta=lim(y);tw=gsap.to(p,{y:meta,duration:dur,ease,onUpdate:()=>scrollTo(0,p.y),onComplete:()=>tw=null})};
-  const rueda=e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(abierto())return;
-    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);va((tw?meta:scrollY)+d,1.2,'power3.out')};
-  function usa(m){
-    para();removeEventListener('wheel',rueda);if(lenis){lenis.destroy();lenis=null}
-    modo=m;raiz.style.scrollBehavior=m==='gsap'?'auto':'';
-    if(m==='lenis'){lenis=new Lenis({autoRaf:true,lerp:.09,anchors:true});if(abierto())lenis.stop()}
-    if(m==='gsap')addEventListener('wheel',rueda,{passive:false});
-    document.querySelectorAll('.cmp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===m));
-  }
-  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,para,{passive:true}));
-  /* enlaces del menú y nombre */
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0);/* si el equipo va lento, igual llega a tiempo */
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,visor=document.querySelector('.lb'),abierto=()=>visor&&visor.classList.contains('on');
+  const MENU=64,lim=v=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,v));
+  let meta=0,tw=null,snap=null,enlace=false;const p={y:0};
+  const para=()=>{if(tw){tw.kill();tw=null}const t=snap&&snap.getTween(true);if(t)t.kill()};
+  const va=(y,dur,ease)=>{para();p.y=scrollY;meta=lim(y);tw=gsap.to(p,{y:meta,duration:quieto?0:dur,ease,
+    onUpdate(){if(Math.abs(p.y-meta)<(snap?4:1)){scrollTo(0,meta);this.kill();tw=null}else scrollTo(0,p.y)},onComplete:()=>tw=null})};
+  /* rueda: cada giro alarga un mismo recorrido que frena suave */
+  if(!quieto)addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(abierto())return;enlace=false;
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);va((tw?meta:scrollY)+d,snap?.7:1.2,'power3.out')},{passive:false});
+  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{para();enlace=false},{passive:true}));
+  /* enlaces del menú y nombre: llegan justo a su sección, sin que el snap los mueva */
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href'),d=h==='#'?null:document.querySelector(h);
-    if(modo==='gsap'){e.preventDefault();va(d?d.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(d).scrollMarginTop):0,1.4,'power3.inOut')}
-    else if(modo==='lenis'&&!d){e.preventDefault();lenis.scrollTo(0)}});
-  /* con una imagen ampliada, la página de atrás no se mueve */
-  if(visor)new MutationObserver(()=>{if(abierto())para();if(lenis)abierto()?lenis.stop():lenis.start()}).observe(visor,{attributes:true,attributeFilter:['class']});
-  document.querySelectorAll('.cmp button').forEach(b=>b.addEventListener('click',()=>usa(b.dataset.s)));
-  usa(matchMedia('(prefers-reduced-motion:reduce)').matches?'normal':'lenis');
+    e.preventDefault();enlace=true;va(d?d.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(d).scrollMarginTop):0,1.4,'power3.inOut')});
+  if(visor)new MutationObserver(()=>{if(abierto())para()}).observe(visor,{attributes:true,attributeFilter:['class']});
+
+  /* ---- Snap ---- */
+  const tarjetas=[...document.querySelectorAll('.work .client.mk')],social=document.getElementById('social');
+  /* a qué posición ir al soltar el scroll; devuelve la misma si no toca anclar */
+  function destino(y,dir){
+    const H=innerHeight,alto=H-MENU;if(enlace||abierto()||y<(social.offsetTop-16)*.95)return y;
+    const L=tarjetas.map(e=>{const a=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight;return{a,b:a+h,c:lim(a+h/2-MENU-alto/2),larga:h>alto*1.5}});
+    /* dentro de una tarjeta mucho más alta que la pantalla se baja libre, para poder verla entera */
+    const d=L.find(t=>t.larga&&t.a<=y+MENU&&t.b>=y+H),T=d?[d]:L;
+    const atras=T.find(t=>Math.abs(t.c-y)<H*.06);if(atras)return atras.c;
+    const sig=T.filter(t=>dir>0?t.c>y:t.c<y).sort((m,n)=>Math.abs(m.c-y)-Math.abs(n.c-y))[0];
+    return sig&&Math.abs(sig.c-y)<H*(sig.larga?.3:1.2)?sig.c:y;
+  }
+  function usa(si){
+    para();if(snap){snap.kill();snap=null}
+    if(si)snap=ScrollTrigger.create({start:0,end:'max',snap:{snapTo:(v,t)=>t.end?Math.min(1,destino(v*t.end,t.direction)/t.end):v,inertia:false,delay:.02,duration:{min:.4,max:.75},ease:'power2.inOut'}});
+    document.querySelectorAll('.cmp button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='si')===si));
+  }
+  document.querySelectorAll('.cmp button').forEach(b=>b.addEventListener('click',()=>usa(b.dataset.s==='si')));
+  usa(!quieto);
 })();
 </script>
 <script>
