@@ -716,16 +716,6 @@
   </section>
 
 
-  <section id="contacto" class="contactband">
-    <div class="wrap reveal">
-      <h2 class="cb-name">Andrea Estrada</h2>
-      <span class="cb-line" aria-hidden="true"></span>
-      <div class="cb-info">
-        <p>Diseñadora Gráfica / Comunicadora Audiovisual / Content Manager / Redactora</p>
-        <a class="cb-mail" href="mailto:andreaa.estrada.g@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#4285f4" d="M5 8v9h2.6v-6.2z"/><path fill="#34a853" d="M19 8v9h-2.6v-6.2z"/><path fill="#fbbc04" d="M19 8.2v2.6l-2.6 2V9.9z"/><path fill="#ea4335" d="M5 8.4V7.2c0-.9 1-1.4 1.7-.9L12 10l5.300-3.700c.7-.5 1.700 0 1.700.9v1.200L12 13.600z"/></svg><span>andreaa.estrada.g@gmail.com</span></a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -1068,7 +1058,7 @@ items.forEach(it=>{
 <script>
 /* Scroll estilo Dockfolio: los bloques crecen y aparecen según el scroll; los títulos se enfocan palabra por palabra */
 (function(){
-  const blocks=[...document.querySelectorAll('.client,.client>*:not(.halo),#sobre-mi .wrap>*:not(.sec-head),.contactband')];
+  const blocks=[...document.querySelectorAll('.client,.client>*:not(.halo)')];
   const titles=[...document.querySelectorAll('.sec-head h2')];
   blocks.forEach(b=>{b.classList.remove('reveal','in');b.style.transformOrigin='50% 0'});
   const clamp=v=>Math.max(0,Math.min(1,v)),soft=v=>v*v*(3-2*v);
