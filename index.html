@@ -16,6 +16,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:auto}
+  /* en pantallas táctiles el anclaje lo hace el propio navegador: sigue el impulso del dedo, sin pausa */
+  @media(pointer:coarse){html.snap{scroll-snap-type:y proximity;scroll-padding-top:64px}html.snap.zona{scroll-snap-type:y mandatory}html.snap .work .client.mk{scroll-snap-align:center;scroll-snap-stop:always}html.snap .sec-head{scroll-snap-align:start;scroll-margin-top:42px}}
   body{background:var(--bg);position:relative;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
 
@@ -1027,40 +1029,60 @@ items.forEach(it=>{
 </style>
 <div class="cmp" role="group" aria-label="Snap scrolling"><span>Snap</span><button type="button" data-s="si">Activado</button><button type="button" data-s="no">Desactivado</button></div>
 <script>
-/* Scroll suave con GSAP y anclaje (snap) al centro de cada tarjeta con ScrollTrigger */
+/* Scroll con GSAP. Con snap, cada giro lleva directo a la siguiente tarjeta en un solo movimiento, como un carrusel */
 (function(){
   if(!window.gsap||!window.ScrollTrigger)return;
   gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0);/* si el equipo va lento, igual llega a tiempo */
-  const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,visor=document.querySelector('.lb'),abierto=()=>visor&&visor.classList.contains('on');
-  const MENU=64,lim=v=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,v));
-  let meta=0,tw=null,snap=null,enlace=false;const p={y:0};
-  const para=()=>{if(tw){tw.kill();tw=null}const t=snap&&snap.getTween(true);if(t)t.kill()};
-  const va=(y,dur,ease)=>{para();p.y=scrollY;meta=lim(y);tw=gsap.to(p,{y:meta,duration:quieto?0:dur,ease,
-    onUpdate(){if(Math.abs(p.y-meta)<(snap?4:1)){scrollTo(0,meta);this.kill();tw=null}else scrollTo(0,p.y)},onComplete:()=>tw=null})};
-  /* rueda: cada giro alarga un mismo recorrido que frena suave */
-  if(!quieto)addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();if(abierto())return;enlace=false;
-    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);va((tw?meta:scrollY)+d,snap?.7:1.2,'power3.out')},{passive:false});
-  ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{para();enlace=false},{passive:true}));
-  /* enlaces del menú y nombre: llegan justo a su sección, sin que el snap los mueva */
+  const raiz=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,tactil=matchMedia('(pointer:coarse)').matches;
+  const visor=document.querySelector('.lb'),abierto=()=>visor&&visor.classList.contains('on'),social=document.getElementById('social'),tarjetas=[...document.querySelectorAll('.work .client.mk')];
+  const MENU=64,lim=v=>Math.max(0,Math.min(raiz.scrollHeight-innerHeight,v));
+  let meta=0,tw=null,activo=false,apoyo=null,enlace=false;const p={y:0};
+  const fin=()=>{tw=null;raiz.style.scrollSnapType=''};
+  const para=()=>{if(tw){tw.kill();fin()}const t=apoyo&&apoyo.getTween(true);if(t)t.kill()};
+  const va=(y,dur,ease)=>{para();p.y=scrollY;meta=lim(y);raiz.style.scrollSnapType='none';
+    tw=gsap.to(p,{y:meta,duration:quieto?0:dur,ease,onUpdate:()=>scrollTo(0,p.y),onComplete:fin})};
+
+  /* paradas: el centro de cada tarjeta. Si es mucho más alta que la pantalla, varias, para verla entera */
+  function paradas(){
+    const H=innerHeight-MENU,ini=social.offsetTop-16,S=[ini];
+    tarjetas.forEach(e=>{const a=e.getBoundingClientRect().top+scrollY-MENU,h=e.offsetHeight;
+      if(h<=H*1.6)S.push(a+(h-H)/2);else{const n=Math.ceil(h/H),x=a-12,z=a+h-H+12;for(let i=0;i<n;i++)S.push(x+(z-x)*i/(n-1))}});
+    return S.map(v=>Math.round(lim(v))).filter((v,i,L)=>!i||v-L[0]>H*.3);
+  }
+  let paso=0;
+  const salta=(y,desde)=>{paso=performance.now();va(y,Math.min(1.25,.8+Math.abs(y-desde)/4000),'power3.out')};
+  /* mueve según la dirección; d = cuánto pide el giro cuando la zona es libre (portada y Sobre mí) */
+  function mueve(d,nuevo){
+    const y=tw?meta:scrollY,S=paradas(),a=S[0],z=S[S.length-1],libre=()=>va(y+d,1,'power3.out'),ya=performance.now()-paso<520;
+    if(d>0){if(y<a-2){if(y+d>=a-40)salta(a,y);else libre();return}if(y>=z-2){if(nuevo&&!ya||y>z+2)libre();return}}
+    else{if(y<=a+2){if(nuevo&&!ya||y<a-2)libre();return}if(y>z+2){if(y+d<=z+innerHeight*.3)salta(z,y);else libre();return}}
+    if(!nuevo||ya)return;
+    salta(d>0?S.find(v=>v>y+2):S.filter(v=>v<y-2).pop(),y);
+  }
+  /* un gesto = una tarjeta: la inercia del panel táctil (valores que bajan) no cuenta como gesto nuevo */
+  let ut=0,ud=0;
+  if(!quieto)addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;e.preventDefault();if(abierto())return;enlace=false;
+    const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1),m=Math.abs(d),t=e.timeStamp;/* hora real del giro, aunque el equipo vaya lento */
+    const nuevo=t-ut>180||d*ud<0||m>Math.abs(ud)*1.3+4||(m>=80&&d===ud);ut=t;ud=d;
+    if(activo&&!tactil)mueve(d,nuevo);else va((tw?meta:scrollY)+d,1.2,'power3.out')},{passive:false});
+  addEventListener('keydown',e=>{const k=e.key,q=e.target.closest&&e.target.closest('button,a,input,textarea,select,[contenteditable]');enlace=false;
+    const s=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey&&!q)?1:k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey&&!q)?-1:0;
+    if(s&&activo&&!tactil&&!quieto&&!abierto()&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();mueve(s*(k[0]==='P'||k===' '?innerHeight*.8:120),true)}else para()});
+  ['pointerdown','touchstart'].forEach(n=>addEventListener(n,()=>{para();enlace=false},{passive:true}));
+  /* enlaces del menú y nombre: llegan justo a su sección */
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href'),d=h==='#'?null:document.querySelector(h);
     e.preventDefault();enlace=true;va(d?d.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(d).scrollMarginTop):0,1.4,'power3.inOut')});
   if(visor)new MutationObserver(()=>{if(abierto())para()}).observe(visor,{attributes:true,attributeFilter:['class']});
 
-  /* ---- Snap ---- */
-  const tarjetas=[...document.querySelectorAll('.work .client.mk')],social=document.getElementById('social');
-  /* a qué posición ir al soltar el scroll; devuelve la misma si no toca anclar */
-  function destino(y,dir){
-    const H=innerHeight,alto=H-MENU;if(enlace||abierto()||y<(social.offsetTop-16)*.95)return y;
-    const L=tarjetas.map(e=>{const a=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight;return{a,b:a+h,c:lim(a+h/2-MENU-alto/2),larga:h>alto*1.5}});
-    /* dentro de una tarjeta mucho más alta que la pantalla se baja libre, para poder verla entera */
-    const d=L.find(t=>t.larga&&t.a<=y+MENU&&t.b>=y+H),T=d?[d]:L;
-    const atras=T.find(t=>Math.abs(t.c-y)<H*.06);if(atras)return atras.c;
-    const sig=T.filter(t=>dir>0?t.c>y:t.c<y).sort((m,n)=>Math.abs(m.c-y)-Math.abs(n.c-y))[0];
-    return sig&&Math.abs(sig.c-y)<H*(sig.larga?.3:1.2)?sig.c:y;
-  }
+  /* apoyo: si se arrastra la barra de scroll, al soltarla va a la parada más cercana */
+  function cerca(y){if(tw||enlace||abierto())return y;const S=paradas();if(y<S[0]||y>S[S.length-1])return y;
+    const c=S.reduce((m,v)=>Math.abs(v-y)<Math.abs(m-y)?v:m);return Math.abs(c-y)<innerHeight*.5?c:y}
+  /* táctil: entre la primera y la última tarjeta siempre termina en una; en la portada y Sobre mí queda libre */
+  const zona=()=>{const S=paradas();raiz.classList.toggle('zona',scrollY>=S[0]-4&&scrollY<=S[S.length-1]+40)};
+  if(tactil){addEventListener('scroll',zona,{passive:true});addEventListener('resize',zona)}
   function usa(si){
-    para();if(snap){snap.kill();snap=null}
-    if(si)snap=ScrollTrigger.create({start:0,end:'max',snap:{snapTo:(v,t)=>t.end?Math.min(1,destino(v*t.end,t.direction)/t.end):v,inertia:false,delay:.02,duration:{min:.4,max:.75},ease:'power2.inOut'}});
+    para();activo=si;raiz.classList.toggle('snap',si);if(apoyo){apoyo.kill();apoyo=null}
+    if(si&&!tactil)apoyo=ScrollTrigger.create({start:0,end:'max',snap:{snapTo:(v,t)=>t.end?Math.min(1,cerca(v*t.end)/t.end):v,inertia:false,delay:.1,duration:{min:.3,max:.6},ease:'power2.out'}});
     document.querySelectorAll('.cmp button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='si')===si));
   }
   document.querySelectorAll('.cmp button').forEach(b=>b.addEventListener('click',()=>usa(b.dataset.s==='si')));
