@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bocetos sin bloques</title>
-<meta name="claude:search" content="Página de bocetos para un portafolio de diseño gráfico: cuatro maneras de separar las marcas sin que parezcan bloques (niebla, bordes con forma propia, tela de fondo que cambia de color y horizonte curvo). Un selector abajo cambia de boceto.">
+<meta name="claude:search" content="Página de bocetos para un portafolio de diseño gráfico: seis maneras de separar las marcas sin que parezcan bloques (tela de fondo que cambia de color, halo de luz, hilo que recorre la página, zigzag, nombre gigante de fondo y enfoque). Un selector abajo cambia de boceto.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -524,41 +524,54 @@
   .stage.ky .cd{z-index:5}
   @media(max-width:700px){.stage .d,.stage .card,.stage .cd,.ed-d,.eq-d,.client-head p{font-size:14px!important}.stage.ky .cd{padding:10px 18px 0}}
 
-  /* ===== BOCETOS: CUATRO FORMAS DE EVITAR LOS BLOQUES ===== */
+  /* ===== BOCETOS: MARCAS SIN BLOQUES ===== */
   main{overflow-x:clip}
-  #social{padding:60px 0 24vh}
-  .client.mk{position:relative;margin:0;max-width:none;border-radius:0}
+  #social{padding:60px 0 24vh;position:relative}
+  .client.mk{position:relative;margin:0 auto 24vh;max-width:1500px;padding:0 28px;border-radius:0}
   .client.mk .stage{border-radius:0;background:none;z-index:1}
   .fx{position:absolute;inset:0;z-index:0;pointer-events:none}
-  .m-renian{--f:#c4112a;--s:#b3122a}.m-vet{--f:#f1fbf4;--s:#12853f}.m-kamaly{--f:#0b2a63 radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/2.6vw 2.6vw;--s:#1450b8}.m-inka{--f:radial-gradient(46% 42% at 76% 12%,#8a5214,transparent),linear-gradient(#45230a,#2a1304 60%);--s:#b06a12}
-  .fx{background:var(--f)}
+  .m-renian{--s:#b3122a;--l:#e0263f}.m-vet{--s:#12853f;--l:#27b562}.m-kamaly{--s:#1450b8;--l:#2f74ee}.m-inka{--s:#b06a12;--l:#e2a024}
+  .m-vet .d{color:#fff!important}.m-vet h3,.m-vet h3 *{color:#fff!important}
+  .m-renian .collar,.m-renian .duo circle{display:none}.m-renian .stage{padding-top:2cqw}
+  /* los carruseles se desvanecen a los lados: sin corte recto */
+  body:not(.b1) .stage .igshow{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
 
-  /* 1. Niebla: el color nace de la oscuridad y se vuelve a disolver */
-  .b1 .client.mk{margin:0 0 30vh}
-  .b1 .fx{inset:-20vh 0;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.06) 4vh,rgb(0 0 0/.3) 9vh,rgb(0 0 0/.72) 14vh,#000 19vh,#000 calc(100% - 19vh),rgb(0 0 0/.72) calc(100% - 14vh),rgb(0 0 0/.3) calc(100% - 9vh),rgb(0 0 0/.06) calc(100% - 4vh),transparent);mask-image:linear-gradient(transparent,rgb(0 0 0/.06) 4vh,rgb(0 0 0/.3) 9vh,rgb(0 0 0/.72) 14vh,#000 19vh,#000 calc(100% - 19vh),rgb(0 0 0/.72) calc(100% - 14vh),rgb(0 0 0/.3) calc(100% - 9vh),rgb(0 0 0/.06) calc(100% - 4vh),transparent)}
+  body:not(.b1) .m-renian .hr svg path{fill:#3d383d}
 
-  /* 2. Bordes con historia: cada borde sale del mundo de la marca (lo dibuja el código de abajo) */
-  .b2 .client.mk{margin:0 0 17vw}
-  .b2 .fx{inset:-5vw 0 -6vw}.b2 .m-renian .fx{top:0}
-
-  /* 3. Seda de color: sin fondos; la tela de toda la página se tiñe con la marca */
+  /* 1. Seda */
+  .b1 .client.mk{max-width:none;padding:0}
   .tinte{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:var(--t,#222);transition:opacity .9s,background-color 1s}
   .tinte.b{mix-blend-mode:color}
-  .b3.tono .tinte.a{opacity:.3}.b3.tono .tinte.b{opacity:1}
-  .b3 .sec-head h2 em,.b3 .sec-head .num{transition:color .8s}.b3.tono .sec-head h2 em,.b3.tono .sec-head .num{color:#fff}
-  .b3 .fx{display:none}.b3 .client.mk{margin:0 0 24vh}
-  .b3 .m-vet .d{color:#fff!important}.b3 .m-vet h3,.b3 .m-vet h3 *{color:#fff!important}
-  .b3 .m-renian .collar{display:none}.b3 .m-renian .stage{padding-top:2cqw}
+  .b1.tono .tinte.a{opacity:.3}.b1.tono .tinte.b{opacity:1}
+  .sec-head h2 em,.sec-head .num{transition:color .8s}.b1.tono .sec-head h2 em,.b1.tono .sec-head .num{color:#fff}
 
-  /* 4. Amanecer: la marca sube como un horizonte curvo que se aplana y al irse se vuelve a curvar */
-  .b4 .client.mk{margin:0 0 20vh;padding:7vw 0}
-  .b4 .fx{--a:1;--b:1;left:calc(9vw*var(--a));right:calc(9vw*var(--a));border-radius:50% 50% 50% 50%/calc(17vw*var(--a)) calc(17vw*var(--a)) calc(17vw*var(--b)) calc(17vw*var(--b))}
-  .b4 .m-renian .collar,.b3 .m-renian .duo circle,.b4 .m-renian .duo circle{display:none}
+  /* 2. Halo: una luz suave del color de la marca detrás de las piezas */
+  .b2 .fx{inset:-10vh 0;left:calc(50% - 50vw);right:calc(50% - 50vw)}
+  .b2 .fx::before{content:"";position:sticky;top:0;display:block;height:100vh;background:radial-gradient(52% 50% at 50% 54%,var(--l),transparent 74%);opacity:calc(.62*var(--v,0));animation:halo 8s ease-in-out infinite}
+  @keyframes halo{50%{scale:1.07 1.04}}
 
-  .sel{position:fixed;z-index:60;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.55)}
-  .sel button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:#15111c;font:600 14px/1 Montserrat,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
-  .sel button:hover{background:#eee8f6}.sel button[aria-pressed=true]{background:#6d23a3;color:#fff}.sel button:focus-visible{outline:3px solid #a63dff;outline-offset:2px}
-  @media(max-width:700px){.sel button{padding:0 11px;font-size:13px}.b2 .client.mk{margin-bottom:30vw}.b4 .client.mk{padding:12vw 0}}
+  /* 3. Hilo: una línea fina recorre la página y cambia de color; la estrella de la portada va en la punta */
+  .hilo{position:absolute;left:0;top:0;z-index:0;pointer-events:none;display:none;overflow:visible}.b3 .hilo{display:block}
+  .hilo path{fill:none;stroke-linecap:round}.hilo .g{stroke-width:14;opacity:.16}.hilo .l{stroke-width:2.5}
+  .b3 .sec-head,.b3 .client.mk{z-index:1}
+
+  /* 4. Zigzag: una marca a la derecha y la siguiente a la izquierda, con aire al costado */
+  .b4 .client.mk{max-width:none;padding:0;margin-bottom:20vh}.b4 .client.mk .stage{width:76%}
+  .b4 .m-renian .stage,.b4 .m-kamaly .stage{margin-left:auto;margin-right:2%}.b4 .m-vet .stage{margin-left:2%}
+
+  /* 5. Silueta: el nombre de la marca, enorme y casi transparente, se desliza detrás */
+  .b5 .client.mk{max-width:none;padding:0 max(28px,calc(50vw - 750px))}
+  .fx span{display:none}
+  .b5 .fx span{display:block;position:sticky;top:24vh;width:max-content;font:400 34vw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--l);opacity:calc(.62*var(--v,0));transform:translateX(var(--x,0))}
+
+  /* 6. Enfoque: la que se va se desenfoca y se aleja; la que llega se aclara */
+  .b6 .client.mk{margin-bottom:14vh}
+
+  .sel{position:fixed;z-index:60;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:4px;padding:5px;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;border-radius:99px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+  .sel button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#15111c;font:600 14px/1 Montserrat,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+  .sel button:hover{background:#eee8f6}.sel button[aria-pressed=true]{background:#6d23a3;color:#fff}.sel button:focus-visible{outline:3px solid #a63dff;outline-offset:-3px}
+  @media(max-width:700px){.sel button{padding:0 12px;font-size:13px}.client.mk{margin-bottom:16vh}.b4 .client.mk .stage{width:88%}}
+  @media(prefers-reduced-motion:reduce){.b2 .fx::before{animation:none}}
 </style>
 </head>
 <body class="b1">
@@ -577,26 +590,27 @@
 <main>
 <section class="work" id="social">
 <div class="wrap"><div class="sec-head"><h2><i>Social</i> <em>Media</em></h2><span class="num">01.</span></div></div>
-<article class="client mk m-renian" style="--c:#e0262f"><div class="fx" aria-hidden="true"></div>
+<article class="client mk m-renian" style="--c:#e0262f"><div class="fx" aria-hidden="true"><span>Renian</span></div>
 <div class="stage r2 q1"><svg class="collar" viewBox="0 0 1200 60" aria-hidden="true"><path d="M-40 -6Q600 66 1240 -6" fill="none" stroke="#1d1a1b" stroke-width="31"/><path d="M-40 -16Q600 56 1240 -16M-40 4Q600 76 1240 4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="9 6"/></svg><div class="duo"><div class="hl"><svg viewBox="0 -30 1000 232" aria-hidden="true"><defs><linearGradient id="m3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d5d4da"/><stop offset=".7" stop-color="#f7f6f9"/><stop offset="1" stop-color="#c3c1c9"/></linearGradient></defs><circle cx="262" cy="-1" r="20" fill="none" stroke="#e9e8ec" stroke-width="8"/><path d="M470 24L446 62L484 100L446 138L470 176H88A50 50 0 0 1 10 128A50 50 0 0 1 32 100A50 50 0 0 1 10 72A50 50 0 0 1 88 24Z" fill="url(#m3)"/></svg><h3 class="big">Renian</h3></div><div class="hr"><svg viewBox="0 -30 1000 232" aria-hidden="true"><circle cx="738" cy="-1" r="20" fill="none" stroke="#e9e8ec" stroke-width="8"/><path d="M466 24H912A50 50 0 0 1 990 72A50 50 0 0 1 968 100A50 50 0 0 1 990 128A50 50 0 0 1 912 176H466L442 138L480 100L442 62Z" fill="#232022"/></svg><p class="d">Registro Nacional de Identidad Animal, dedicada a la identificación de mascotas, para facilitar su reconocimiento. A través de un microchip que almacena la información del propietario y la mascota.</p></div></div><div class="rise"><div class="igshow stack " data-go="1500"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/renian-campana-salud.webp"><img src="assets/renian-campana-salud.webp" alt="Post de Renian" loading="lazy"></figure><figure data-src="assets/renian-sorteo-registro.webp"><img src="assets/renian-sorteo-registro.webp" alt="Post de Renian" loading="lazy"></figure><figure data-src="assets/renian-adoptar.webp"><img src="assets/renian-adoptar.webp" alt="Post de Renian" loading="lazy"></figure><figure data-src="assets/renian-promocion-microchip.webp"><img src="assets/renian-promocion-microchip.webp" alt="Post de Renian" loading="lazy"></figure></div></div></div><figure class="cover" data-src="assets/renian-carrusel-3.webp"><img src="assets/renian-carrusel-3.webp" alt="Portada de Renian" loading="lazy"></figure></div>
 </article>
-<article class="client mk m-vet" style="--c:#1fa34a"><div class="fx" aria-hidden="true"></div>
+<article class="client mk m-vet" style="--c:#1fa34a"><div class="fx" aria-hidden="true"><span>Digital Vet</span></div>
 <div class="stage v1"><div class="vt"><h3 class="big" data-fit=".52">Digital Vet</h3><p class="d">Digital Vet combina atención médica especializada con servicios de grooming y una tienda de productos para el cuidado y bienestar de las mascotas.</p></div>
 <div class="ecg"><svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70H150L165 58L180 70H196L206 82L222 8L240 112L252 70H270L290 54L310 70H540L555 58L570 70H586L596 82L612 8L630 112L642 70H660L680 54L700 70H930L945 58L960 70H976L986 82L1002 8L1020 112L1032 70H1050L1070 54L1090 70H1200"/></svg><canvas class="pulse" aria-hidden="true"></canvas></div>
 <div class="rise"><div class="igshow stack " data-go="1400"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/dvet-esterilizacion.webp"><img src="assets/dvet-esterilizacion.webp" alt="Post de Digital Vet" loading="lazy"></figure><figure data-src="assets/dvet-profilaxis.webp"><img src="assets/dvet-profilaxis.webp" alt="Post de Digital Vet" loading="lazy"></figure><figure data-src="assets/dvet-disipromos.webp"><img src="assets/dvet-disipromos.webp" alt="Post de Digital Vet" loading="lazy"></figure><figure data-src="assets/dvet-kennel.webp"><img src="assets/dvet-kennel.webp" alt="Post de Digital Vet" loading="lazy"></figure><figure data-src="assets/dvet-antirrabica.webp"><img src="assets/dvet-antirrabica.webp" alt="Post de Digital Vet" loading="lazy"></figure><figure data-src="assets/dvet-beneficios-profilaxis.webp"><img src="assets/dvet-beneficios-profilaxis.webp" alt="Post de Digital Vet" loading="lazy"></figure></div></div></div><figure class="cover" data-src="assets/dvet-banner-3.webp"><img src="assets/dvet-banner-3.webp" alt="Portada de Digital Vet" loading="lazy"></figure></div>
 </article>
-<article class="client mk m-kamaly" style="--c:#1b63d6"><div class="fx" aria-hidden="true"></div>
+<article class="client mk m-kamaly" style="--c:#1b63d6"><div class="fx" aria-hidden="true"><span>Aceros Kamaly</span></div>
 <div class="stage mesa"><div class="half"><div class="box"><h3 class="big"><span data-fit=".48">Aceros Kamaly</span></h3><div class="frame"><i style="left:0;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:100%"></i><i style="left:100%;top:100%"></i></div></div>
 <div class="txt"><div class="frame"><i style="left:0;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:100%"></i><i style="left:100%;top:100%"></i></div><p class="d" data-chars>Empresa dedicada a la comercialización de productos ganaderos, agrícolas e industriales. Su catálogo incluye herramientas, implementos y otros insumos técnicos destinados a facilitar las operaciones de empresas del rubro.</p></div></div>
 <div class="rise"><div class="igshow stack " data-go="1500"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/kamaly-1.webp"><img src="assets/kamaly-1.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure><figure data-src="assets/kamaly-2.webp"><img src="assets/kamaly-2.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure><figure data-src="assets/kamaly-3.webp"><img src="assets/kamaly-3.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure><figure data-src="assets/kamaly-4.webp"><img src="assets/kamaly-4.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure><figure data-src="assets/kamaly-5.webp"><img src="assets/kamaly-5.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure><figure data-src="assets/kamaly-6.webp"><img src="assets/kamaly-6.webp" alt="Post de Aceros Kamaly" loading="lazy"></figure></div><div class="sel"><div class="frame"><i style="left:0;top:0"></i><i style="left:100%;top:0"></i><i style="left:0;top:100%"></i><i style="left:100%;top:100%"></i></div></div></div></div>
 <div class="cur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-8 3-3 8z"/></svg></div></div>
 </article>
-<article class="client mk m-inka" style="--c:#f0b41c"><div class="fx" aria-hidden="true"></div>
+<article class="client mk m-inka" style="--c:#f0b41c"><div class="fx" aria-hidden="true"><span>Inka Lam</span></div>
 <div class="stage k1 ks ky" data-top="0"><h3 class="sr">Inka Lam</h3><div class="ch"><p class="cd">Hotel ubicado en Cusco que recibe a viajeros nacionales y extranjeros. Combina la tradición cusqueña con habitaciones cómodas y modernas para descansar después de recorrer la ciudad y Machu Picchu.</p><canvas class="cloth" aria-hidden="true"></canvas><div class="lt" aria-hidden="true"><span>I</span><span>N</span><span>K</span><span>A</span><span class="g">L</span><span>A</span><span>M</span></div></div><div class="igshow stack tall" data-go="1500"><div class="ig-card"><div class="ig-hole"></div><div class="ig-bar"><svg viewBox="0 0 24 24" fill="#e0245e" stroke="#e0245e" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.8 6.5 4.8c2 0 3.6 1 5.5 3.2 1.9-2.2 3.5-3.2 5.5-3.2 3.5 0 5.6 3.600 4.100 7C19.500 16.400 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 1 1-3.600-7L21 3.500z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 9.500 13.500M22 3l-7 18-5.500-7.500L2 9.500z"/></svg><span></span><svg viewBox="0 0 24 24" fill="none" stroke="#2a2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg></div></div><div class="ig-track"><figure data-src="assets/inka-1.webp"><img src="assets/inka-1.webp" alt="Post de Inka Lam" loading="lazy"></figure><figure data-src="assets/inka-2.webp"><img src="assets/inka-2.webp" alt="Post de Inka Lam" loading="lazy"></figure><figure data-src="assets/inka-3.webp"><img src="assets/inka-3.webp" alt="Post de Inka Lam" loading="lazy"></figure><figure data-src="assets/inka-4.webp"><img src="assets/inka-4.webp" alt="Post de Inka Lam" loading="lazy"></figure></div></div></div>
 </article>
+<svg class="hilo" aria-hidden="true"><defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"></linearGradient></defs><path class="h g" stroke="url(#hg)"/><path class="h l" stroke="url(#hg)"/><path class="punta" d="M0-24C1.500-9 9-1.500 24 0C9 1.500 1.500 9 0 24C-1.500 9-9 1.500-24 0C-9-1.500-1.500-9 0-24Z"/></svg>
 </section>
 </main>
-<div class="sel" role="group" aria-label="Elegir boceto"><button type="button" data-m="b1">1. Niebla</button><button type="button" data-m="b2">2. Bordes</button><button type="button" data-m="b3">3. Seda</button><button type="button" data-m="b4">4. Amanecer</button></div>
+<div class="sel" role="group" aria-label="Elegir boceto"><button type="button" data-m="b1">1. Seda</button><button type="button" data-m="b2">2. Halo</button><button type="button" data-m="b3">3. Hilo</button><button type="button" data-m="b4">4. Zigzag</button><button type="button" data-m="b5">5. Silueta</button><button type="button" data-m="b6">6. Enfoque</button></div>
 <script>
   // Aparición al hacer scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
@@ -869,38 +883,44 @@ watch('.stage:not(.s6)',20);watch('.s6',60);
 </script>
 <script>
 (function(){
-  const arts=[...document.querySelectorAll('.client.mk')],fx=arts.map(a=>a.querySelector('.fx')),tinte=document.body,h2=document.querySelector('.sec-head h2'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const sv=(a,b,v)=>{v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};let modo='b1';
-  /* bordes del boceto 2: cada función da la altura del borde (en % del ancho) para x de 0 a 1 */
-  const pulso=x=>{const t=(x*3)%1;const P=[[0,0],[.3,0],[.36,-.5],[.42,0],[.46,.5],[.51,-3.6],[.57,2.8],[.62,0],[.7,-.9],[.78,0],[1,0]];for(let i=1;i<P.length;i++)if(t<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(t-a)/(c-a)}return 0};
-  const escalon=x=>{const t=Math.abs(((x*7)%1)-.5)*2;return Math.floor(t*4.999)*.85};
-  const B={
-    /* Renian: cuelga del collar y termina en curva, como un pañuelo de mascota */
-    renian:[x=>(-6*(1-x)*(1-x)+132*x*(1-x)-6*x*x)/12,x=>6-22*x*(1-x),90],
-    /* Digital Vet: el borde es un latido */
-    vet:[x=>4+pulso(x),x=>3-pulso(x),420],
-    /* Aceros Kamaly: calamina ondulada */
-    kamaly:[x=>3+.75*Math.sin(x*Math.PI*64),x=>3+.75*Math.sin(x*Math.PI*64),640],
-    /* Inka Lam: escalera andina */
-    inka:[x=>escalon(x)+.6,x=>escalon(x)+.6,1400]};
-  const recorte=(k,w)=>{const[t,b,n]=B[k],P=[];for(let i=0;i<=n;i++){const x=i/n;P.push((x*100).toFixed(2)+'% '+Math.max(0,t(x)*w/100).toFixed(1)+'px')}for(let i=n;i>=0;i--){const x=i/n;P.push((x*100).toFixed(2)+'% calc(100% - '+Math.max(0,b(x)*w/100).toFixed(1)+'px)')}return'polygon('+P.join()+')'};
-  const claves=['renian','vet','kamaly','inka'];
-  function mide(){const w=document.documentElement.clientWidth;fx.forEach((f,i)=>f.style.clipPath=modo==='b2'?recorte(claves[i],w):'');pinta()}
-  let q=0;const color=arts.map(a=>getComputedStyle(a).getPropertyValue('--s'));
-  function pinta(){q=0;const H=innerHeight,R=arts.map(a=>a.getBoundingClientRect());
-    const t=h2.getBoundingClientRect().top,k=sv(0,1,(H*.95-t)/(H*.3));h2.style.filter=k<1?'blur('+((1-k)*9).toFixed(1)+'px)':'';
-    arts.forEach((a,i)=>{const r=R[i],st=a.querySelector('.stage'),e=sv(H*.98,H*.3,r.top)||0,s=sv(H*.05,H*.8,r.bottom);
-      if(modo==='b4'){const x=1-sv(0,1,(H-r.top)/(H*.75)),y=1-sv(0,1,(r.bottom-H*.15)/(H*.75));fx[i].style.setProperty('--a',x.toFixed(3));fx[i].style.setProperty('--b',(r.bottom>H?1-sv(H,H*1.5,r.bottom)*.25:1).toFixed(3));st.style.opacity=quieto?'':(1-x*.9).toFixed(3)}
-      else if(modo==='b3')st.style.opacity=quieto?'':(sv(0,1,(H*.92-r.top)/(H*.34))*sv(0,1,(r.bottom-H*.1)/(H*.34))).toFixed(3);
-      else st.style.opacity=''});
-    if(modo==='b3'){const i=R.findLastIndex(r=>r.top<H*.72),si=i>0||(i===0&&R[0].top<H*.5),fuera=R[R.length-1].bottom<H*.3;if(i>=0)tinte.style.setProperty('--t',color[i]);tinte.classList.toggle('tono',si&&!fuera)}}
+  const arts=[...document.querySelectorAll('.client.mk')],st=arts.map(a=>a.querySelector('.stage')),fx=arts.map(a=>a.querySelector('.fx')),sec=document.getElementById('social'),h2=document.querySelector('.sec-head h2'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const hilo=document.querySelector('.hilo'),lin=[...hilo.querySelectorAll('path.h')],punta=hilo.querySelector('.punta'),grad=hilo.querySelector('linearGradient');
+  const lim=v=>Math.max(0,Math.min(1,v)),sv=v=>{v=lim(v);return v*v*(3-2*v)};
+  const C=arts.map(a=>{const c=getComputedStyle(a);return[c.getPropertyValue('--s'),c.getPropertyValue('--l')]});
+  let modo='b1',q=0,M=[],largo=1;
+  function mide(){
+    if(modo==='b3'){const W=sec.clientWidth,H=sec.offsetHeight,t0=sec.getBoundingClientRect().top,R=arts.map(a=>{const r=a.getBoundingClientRect();return[r.top-t0,r.bottom-t0]});
+      hilo.setAttribute('width',W);hilo.setAttribute('height',H);
+      /* baja por un costado de cada marca y cruza de lado en el espacio entre una y otra */
+      const m=Math.max(9,W*.011),X=i=>i%2?W-m:m;let x=W*.5,y=R[0][0]-60,d='M'+x+' '+y;
+      R.forEach(([a,b],i)=>{const n=X(i),s=a+40;d+='C'+x+' '+(y+(s-y)*.75)+' '+n+' '+(y+(s-y)*.25)+' '+n+' '+s+'L'+n+' '+(b-40);x=n;y=b-40});
+      d+='C'+x+' '+(y+150)+' '+W*.5+' '+(y+40)+' '+W*.5+' '+(y+190);lin.forEach(p=>p.setAttribute('d',d));
+      largo=lin[0].getTotalLength();M=[];for(let i=0;i<=400;i++){const p=lin[0].getPointAtLength(largo*i/400);M.push([p.y,largo*i/400])}
+      grad.setAttribute('y2',H);grad.replaceChildren(...R.flatMap(([a,b],i)=>[a+40,b-40].map(v=>{const s=document.createElementNS('http://www.w3.org/2000/svg','stop');s.setAttribute('offset',(v/H).toFixed(4));s.setAttribute('stop-color',C[i][1].trim());return s})));
+      lin.forEach(p=>p.style.strokeDasharray=largo)}
+    pinta()}
+  function pinta(){q=0;const H=innerHeight,W=innerWidth,R=arts.map(a=>a.getBoundingClientRect());
+    const k=sv((H*.95-h2.getBoundingClientRect().top)/(H*.3));h2.style.filter=k<1?'blur('+((1-k)*9).toFixed(1)+'px)':'';
+    arts.forEach((a,i)=>{const r=R[i],e=sv((H*.95-r.top)/(H*.45)),s=sv((r.bottom-H*.08)/(H*.45)),x=st[i].style;
+      a.style.setProperty('--v',(e*s).toFixed(3));x.opacity=x.filter=x.transform=x.transformOrigin='';
+      if(quieto)return;
+      if(modo==='b1')x.opacity=(sv((H*.92-r.top)/(H*.34))*sv((r.bottom-H*.1)/(H*.34))).toFixed(3);
+      if(modo==='b4'){const d=(i%2?-1:1)*(1-e);x.transform='translateX('+(d*9).toFixed(2)+'%)';x.opacity=(.15+.85*e).toFixed(3)}
+      if(modo==='b5')a.style.setProperty('--x',(6-lim((H-r.top)/(r.height+H))*Math.max(30,(fx[i].firstChild.offsetWidth/W)*100-60)).toFixed(2)+'vw');
+      if(modo==='b6'){const z=Math.min(e,s);if(z<.999){x.transformOrigin=e<s?'50% 0':'50% 100%';x.transform='scale('+(.88+.12*z).toFixed(4)+')';x.filter='blur('+((1-z)*12).toFixed(1)+'px)';x.opacity=(.08+.92*z).toFixed(3)}}
+    });
+    if(modo==='b1'){const i=R.findLastIndex(r=>r.top<H*.72),si=i>0||(i===0&&R[0].top<H*.5);if(i>=0)document.body.style.setProperty('--t',C[i][0]);document.body.classList.toggle('tono',si&&R[R.length-1].bottom>H*.3)}
+    if(modo==='b3'&&M.length){const y=H*.68-sec.getBoundingClientRect().top;let i=M.findIndex(p=>p[0]>y);if(i<0)i=M.length-1;const a=M[Math.max(0,i-1)],b=M[i],l=quieto?largo:i?a[1]+(b[1]-a[1])*lim((y-a[0])/(b[0]-a[0]||1)):0;
+      lin.forEach(p=>p.style.strokeDashoffset=largo-l);const p=lin[0].getPointAtLength(l);punta.setAttribute('transform','translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+(l*.12%360).toFixed(1)+')');punta.style.opacity=l>0?1:0;
+      const c=arts.findIndex((x,j)=>R[j].bottom>H*.68);punta.style.fill=C[c<0?C.length-1:c][1]}
+  }
   const pide=()=>{if(!q)q=requestAnimationFrame(pinta)};addEventListener('scroll',pide,{passive:true});addEventListener('resize',mide);addEventListener('load',mide);
-  const Bt=[...document.querySelectorAll('.sel button')];
+  const B=[...document.querySelectorAll('.sel button')];
   /* al cambiar de boceto te deja en la misma marca y altura, para comparar */
-  const usa=m=>{const H=innerHeight/2,i=Math.max(0,arts.findIndex(a=>a.getBoundingClientRect().bottom>H)),r=arts[i].getBoundingClientRect(),k=(H-r.top)/r.height,arriba=scrollY<200;
-    document.body.classList.replace(modo,m);modo=m;Bt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  const usa=(m,b)=>{const H=innerHeight/2,i=Math.max(0,arts.findIndex(a=>a.getBoundingClientRect().bottom>H)),r=arts[i].getBoundingClientRect(),k=(H-r.top)/r.height,arriba=scrollY<200;
+    document.body.classList.remove('tono');document.body.classList.replace(modo,m);modo=m;B.forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));if(b)b.scrollIntoView({block:'nearest',inline:'center'});
     if(!arriba){const n=arts[i].getBoundingClientRect();scrollTo(0,n.top+scrollY+n.height*k-H)}mide()};
-  Bt.forEach(b=>b.addEventListener('click',()=>usa(b.dataset.m)));usa('b1');
+  B.forEach(b=>b.addEventListener('click',()=>usa(b.dataset.m,b)));usa('b1');
 })();
 </script>
 </body>
